@@ -106,3 +106,96 @@ Funcionalidade: API - Funcionários
     Dado que possuo acesso à API de funcionários
     Quando realizo consulta de funcionário externo com CPF inexistente
     Então retorna o status 204
+
+  Cenário: Validar perfil do funcionário com id do perfil e RF válidos
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de perfil do funcionário com id do perfil e RF válidos
+    Então retorna o status 200
+    E o retorno deve conter dados do perfil do funcionário
+
+  Cenário: Validar retorno vazio de perfil do funcionário com id do perfil e RF inexistentes
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de perfil do funcionário com id do perfil e RF inexistentes
+    Então retorna o status 200
+    E o retorno deve ser uma lista vazia
+
+  Cenário: Validar erro ao consultar perfil do funcionário sem informar o RF
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de perfil do funcionário sem informar o RF
+    Então retorna o status 400
+
+  Cenário: Validar perfil do funcionário por DRE com id do perfil e código DRE válidos
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de perfil do funcionário por DRE com id do perfil e código DRE válidos
+    Então retorna o status 200
+    E o retorno deve conter dados do perfil do funcionário por DRE
+
+  @ignore
+  Cenário: Validar retorno vazio de perfil do funcionário por DRE com id do perfil e código DRE inexistentes
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de perfil do funcionário por DRE com id do perfil e código DRE inexistentes
+    Então retorna o status 200
+    E o retorno deve ser uma lista vazia
+
+  Cenário: Validar registros funcionais do Conecta Formação com código do cargo válido
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de registros funcionais do Conecta Formação com código do cargo válido
+    Então retorna o status 200
+    E o retorno deve conter lista de registros funcionais do Conecta Formação
+
+  Cenário: Validar retorno vazio de registros funcionais do Conecta Formação com código do cargo inexistente
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de registros funcionais do Conecta Formação com código do cargo inexistente
+    Então retorna o status 200
+    E o retorno deve ser uma lista vazia
+
+  @ignore
+  Cenário: Validar erro ao consultar registros funcionais do Conecta Formação sem informar o código do cargo
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de registros funcionais do Conecta Formação sem informar o código do cargo
+    Então retorna o status 400
+
+  Cenário: Validar disciplinas da turma com código da turma válido
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de disciplinas da turma com código da turma válido
+    Então retorna o status 200
+    E o retorno deve conter lista de disciplinas da turma
+
+  Cenário: Validar retorno vazio de disciplinas da turma com código da turma inexistente
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de disciplinas da turma com código da turma inexistente
+    Então retorna o status 204
+
+  Cenário: Validar turmas do funcionário por perfil com login e id do perfil válidos
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de turmas do funcionário por perfil com login e id do perfil válidos
+    Então retorna o status 200
+    E o retorno deve conter dados de abrangência do funcionário
+
+  Cenário: Validar abrangência vazia de turmas do funcionário por perfil com login e id do perfil inválidos
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de turmas do funcionário por perfil com login e id do perfil inválidos
+    Então retorna o status 200
+    E o retorno deve conter abrangência nula e lista de dres vazia
+
+  Cenário: Validar disciplinas da turma do funcionário por perfil com login, id do perfil e turma válidos
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de disciplinas da turma do funcionário por perfil com login, id do perfil e turma válidos
+    Então retorna o status 200
+    E o retorno deve conter lista de disciplinas da turma do funcionário
+
+  Cenário: Validar retorno vazio de disciplinas da turma do funcionário por perfil com login, id do perfil e turma inexistentes
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de disciplinas da turma do funcionário por perfil com login, id do perfil e turma inexistentes
+    Então retorna o status 204
+
+  Cenário: Validar planejamento de disciplinas da turma do funcionário com login, id do perfil e turma válidos
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de planejamento de disciplinas da turma do funcionário com login, id do perfil e turma válidos
+    Então retorna o status 200
+    E o retorno deve conter lista de planejamento de disciplinas da turma
+
+  Cenário: Validar retorno vazio de planejamento de disciplinas da turma do funcionário com login, id do perfil e turma inexistentes
+    Dado que possuo acesso à API de funcionários
+    Quando realizo consulta de planejamento de disciplinas da turma do funcionário com login, id do perfil e turma inexistentes
+    Então retorna o status 204

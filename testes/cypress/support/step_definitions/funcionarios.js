@@ -7,11 +7,30 @@ import { Given, When, Then, And } from "cypress-cucumber-preprocessor/steps";
 Given("que possuo acesso à API de funcionários", () => {
   expect(Cypress.env("API_URL")).to.exist;
   expect(Cypress.env("API_KEY_HEADER")).to.exist;
+  cy.log(
+    "Acesso à API de funcionários garantido via API_KEY configurada no ambiente",
+  );
 });
 
-// ========================================
-// NOME SERVIDOR
-// ========================================
+const listaCheck = () => {
+  cy.get("@response").then((response) => {
+    if (response.status === 200) {
+      expect(response.body).to.be.an("array");
+      if (response.body.length > 0) {
+        expect(response.body).not.be.empty;
+      }
+    }
+  });
+};
+
+const dadosCheck = () => {
+  cy.get("@response").then((response) => {
+    if (response.status === 200) {
+      expect(response.body).to.exist;
+      expect(response.body).to.not.be.empty;
+    }
+  });
+};
 
 When("realizo consulta de nome do servidor", () => {
   cy.getNomeServidor(true).as("response");
@@ -94,32 +113,6 @@ And("o retorno deve conter os RFs dos funcionários", () => {
       expect(response.body.length).to.be.greaterThan(0);
     }
   });
-});
-
-const listaCheck = () => {
-  cy.get("@response").then((response) => {
-    if (response.status === 200) {
-      expect(response.body).to.be.an("array");
-      if (response.body.length > 0) {
-        expect(response.body).not.be.empty;
-      }
-    }
-  });
-};
-
-const dadosCheck = () => {
-  cy.get("@response").then((response) => {
-    if (response.status === 200) {
-      expect(response.body).to.exist;
-      expect(response.body).to.not.be.empty;
-    }
-  });
-};
-
-Given("que possuo acesso à API de funcionários", () => {
-  cy.log(
-    "Acesso à API de funcionários garantido via API_KEY configurada no ambiente",
-  );
 });
 
 // GET /api/funcionarios/DadosSigpae/{codigo_rf}
@@ -223,3 +216,187 @@ When("realizo consulta de funcionário externo com CPF inexistente", () => {
 });
 
 And("o retorno deve conter dados do funcionário externo", dadosCheck);
+
+// GET /api/funcionarios/perfis/{id_perfil}?CodigoRf={rf}
+When(
+  "realizo consulta de perfil do funcionário com id do perfil e RF válidos",
+  () => {
+    cy.getFuncionarioPerfil(
+      Cypress.env("PERFIL_ID"),
+      Cypress.env("REGISTRO_FUNCIONAL"),
+    ).as("response");
+  },
+);
+
+When(
+  "realizo consulta de perfil do funcionário com id do perfil e RF inexistentes",
+  () => {
+    cy.getFuncionarioPerfil(
+      Cypress.env("PERFIL_ID_INEXISTENTE"),
+      Cypress.env("REGISTRO_FUNCIONAL_INEXISTENTE"),
+    ).as("response");
+  },
+);
+
+When("realizo consulta de perfil do funcionário sem informar o RF", () => {
+  cy.getFuncionarioPerfil(Cypress.env("PERFIL_ID")).as("response");
+});
+
+And("o retorno deve conter dados do perfil do funcionário", dadosCheck);
+
+// GET /api/funcionarios/perfis/{id_perfil}/dres/{codigo_dre}
+When(
+  "realizo consulta de perfil do funcionário por DRE com id do perfil e código DRE válidos",
+  () => {
+    cy.getFuncionarioPerfilDre(
+      Cypress.env("ID_PERFIL"),
+      Cypress.env("DRE_CODIGO"),
+    ).as("response");
+  },
+);
+
+When(
+  "realizo consulta de perfil do funcionário por DRE com id do perfil e código DRE inexistentes",
+  () => {
+    cy.getFuncionarioPerfilDre("1", "1").as("response");
+  },
+);
+
+And("o retorno deve conter dados do perfil do funcionário por DRE", dadosCheck);
+
+// GET /api/funcionarios/registros-funcionais/conecta-formacao?codigos_cargos={cargo}
+When(
+  "realizo consulta de registros funcionais do Conecta Formação com código do cargo válido",
+  () => {
+    cy.getRegistrosFuncionaisConectaFormacao(Cypress.env("CARGO_CODIGO")).as(
+      "response",
+    );
+  },
+);
+
+When(
+  "realizo consulta de registros funcionais do Conecta Formação com código do cargo inexistente",
+  () => {
+    cy.getRegistrosFuncionaisConectaFormacao(
+      Cypress.env("CARGO_CODIGO_INEXISTENTE"),
+    ).as("response");
+  },
+);
+
+When(
+  "realizo consulta de registros funcionais do Conecta Formação sem informar o código do cargo",
+  () => {
+    cy.getRegistrosFuncionaisConectaFormacao().as("response");
+  },
+);
+
+And(
+  "o retorno deve conter lista de registros funcionais do Conecta Formação",
+  listaCheck,
+);
+
+// GET /api/funcionarios/turmas/{codigo_turma}/disciplinas
+When(
+  "realizo consulta de disciplinas da turma com código da turma válido",
+  () => {
+    cy.getFuncionarioTurmaDisciplinas(Cypress.env("TURMA_CODIGO")).as(
+      "response",
+    );
+  },
+);
+
+When(
+  "realizo consulta de disciplinas da turma com código da turma inexistente",
+  () => {
+    cy.getFuncionarioTurmaDisciplinas(
+      Cypress.env("TURMA_CODIGO_INEXISTENTE"),
+    ).as("response");
+  },
+);
+
+And("o retorno deve conter lista de disciplinas da turma", listaCheck);
+
+// GET /api/funcionarios/{login}/perfis/{id_perfil}/turmas
+When(
+  "realizo consulta de turmas do funcionário por perfil com login e id do perfil válidos",
+  () => {
+    cy.getFuncionarioPerfilTurmas(
+      Cypress.env("REGISTRO_FUNCIONAL"),
+      Cypress.env("ID_PERFIL"),
+    ).as("response");
+  },
+);
+
+When(
+  "realizo consulta de turmas do funcionário por perfil com login e id do perfil inválidos",
+  () => {
+    cy.getFuncionarioPerfilTurmas(
+      Cypress.env("LOGIN_FUNCIONARIO_INEXISTENTE"),
+      Cypress.env("PERFIL_ID_INEXISTENTE"),
+    ).as("response");
+  },
+);
+
+And("o retorno deve conter dados de abrangência do funcionário", dadosCheck);
+
+And("o retorno deve conter abrangência nula e lista de dres vazia", () => {
+  cy.get("@response").then((response) => {
+    expect(response.body).to.deep.equal({ abrangencia: null, dres: [] });
+  });
+});
+
+// GET /api/funcionarios/{login}/perfis/{id_perfil}/turmas/{codigo_turma}/disciplinas
+When(
+  "realizo consulta de disciplinas da turma do funcionário por perfil com login, id do perfil e turma válidos",
+  () => {
+    cy.getFuncionarioPerfilTurmaDisciplinas(
+      Cypress.env("REGISTRO_FUNCIONAL"),
+      Cypress.env("ID_PERFIL"),
+      Cypress.env("TURMA_CODIGO_DISCIPLINA"),
+    ).as("response");
+  },
+);
+
+When(
+  "realizo consulta de disciplinas da turma do funcionário por perfil com login, id do perfil e turma inexistentes",
+  () => {
+    cy.getFuncionarioPerfilTurmaDisciplinas(
+      Cypress.env("LOGIN_FUNCIONARIO_INEXISTENTE"),
+      Cypress.env("PERFIL_ID_INEXISTENTE"),
+      Cypress.env("TURMA_CODIGO_INEXISTENTE"),
+    ).as("response");
+  },
+);
+
+And(
+  "o retorno deve conter lista de disciplinas da turma do funcionário",
+  listaCheck,
+);
+
+// GET /api/funcionarios/{login}/perfis/{id_perfil}/turmas/{codigo_turma}/disciplinas/planejamento
+When(
+  "realizo consulta de planejamento de disciplinas da turma do funcionário com login, id do perfil e turma válidos",
+  () => {
+    cy.getFuncionarioPerfilTurmaDisciplinasPlanejamento(
+      Cypress.env("REGISTRO_FUNCIONAL"),
+      Cypress.env("ID_PERFIL"),
+      Cypress.env("TURMA_CODIGO_DISCIPLINA"),
+    ).as("response");
+  },
+);
+
+When(
+  "realizo consulta de planejamento de disciplinas da turma do funcionário com login, id do perfil e turma inexistentes",
+  () => {
+    cy.getFuncionarioPerfilTurmaDisciplinasPlanejamento(
+      Cypress.env("LOGIN_FUNCIONARIO_INEXISTENTE"),
+      Cypress.env("PERFIL_ID_INEXISTENTE"),
+      Cypress.env("TURMA_CODIGO_INEXISTENTE"),
+    ).as("response");
+  },
+);
+
+And(
+  "o retorno deve conter lista de planejamento de disciplinas da turma",
+  listaCheck,
+);
