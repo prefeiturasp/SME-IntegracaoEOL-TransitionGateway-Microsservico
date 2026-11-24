@@ -87,3 +87,84 @@ Cypress.Commands.add("getFuncionarioExterno", (cpf) => {
     failOnStatusCode: false,
   });
 });
+
+Cypress.Commands.add("getFuncionarioPerfil", (idPerfil, codigoRf) => {
+  const opcoes = {
+    method: "GET",
+    url: `${Cypress.env("API_URL")}/api/funcionarios/perfis/${idPerfil}`,
+    headers: headersPadrao(),
+    failOnStatusCode: false,
+  };
+  if (codigoRf) {
+    opcoes.qs = { CodigoRf: codigoRf };
+  }
+  return cy.request(opcoes);
+});
+
+Cypress.Commands.add("getFuncionarioPerfilDre", (idPerfil, codigoDre) => {
+  return cy.request({
+    method: "GET",
+    url: `${Cypress.env("API_URL")}/api/funcionarios/perfis/${idPerfil}/dres/${codigoDre}`,
+    headers: headersPadrao(),
+    failOnStatusCode: false,
+  });
+});
+
+Cypress.Commands.add("getRegistrosFuncionaisConectaFormacao", (codigoCargo) => {
+  const opcoes = {
+    method: "GET",
+    url: `${Cypress.env("API_URL")}/api/funcionarios/registros-funcionais/conecta-formacao`,
+    headers: headersPadrao(),
+    failOnStatusCode: false,
+  };
+  if (codigoCargo) {
+    opcoes.qs = { codigos_cargos: codigoCargo };
+  }
+  return cy.request(opcoes);
+});
+
+Cypress.Commands.add("getFuncionarioTurmaDisciplinas", (codigoTurma) => {
+  return cy.request({
+    method: "GET",
+    url: `${Cypress.env("API_URL")}/api/funcionarios/turmas/${codigoTurma}/disciplinas`,
+    headers: headersPadrao(),
+    failOnStatusCode: false,
+  });
+});
+
+Cypress.Commands.add("getFuncionarioPerfilTurmas", (login, idPerfil) => {
+  return cy.request({
+    method: "GET",
+    url: `${Cypress.env("API_URL")}/api/funcionarios/${login}/perfis/${idPerfil}/turmas`,
+    headers: headersPadrao(),
+    failOnStatusCode: false,
+  });
+});
+
+Cypress.Commands.add(
+  "getFuncionarioPerfilTurmaDisciplinas",
+  (login, idPerfil, codigoTurma) => {
+    return cy.request({
+      method: "GET",
+      url: `${Cypress.env(
+        "API_URL",
+      )}/api/funcionarios/${login}/perfis/${idPerfil}/turmas/${codigoTurma}/disciplinas`,
+      headers: headersPadrao(),
+      failOnStatusCode: false,
+    });
+  },
+);
+
+Cypress.Commands.add(
+  "getFuncionarioPerfilTurmaDisciplinasPlanejamento",
+  (login, idPerfil, codigoTurma) => {
+    return cy.request({
+      method: "GET",
+      url: `${Cypress.env(
+        "API_URL",
+      )}/api/funcionarios/${login}/perfis/${idPerfil}/turmas/${codigoTurma}/disciplinas/planejamento`,
+      headers: headersPadrao(),
+      failOnStatusCode: false,
+    });
+  },
+);
