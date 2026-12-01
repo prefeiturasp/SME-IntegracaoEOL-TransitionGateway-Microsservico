@@ -4,6 +4,13 @@ const headersPadrao = () => ({
   [Cypress.env("API_KEY_HEADER")]: Cypress.env("API_KEY"),
 });
 
+const headersPost = () => ({
+  accept: "application/json",
+  [Cypress.env("API_KEY_HEADER")]: Cypress.env("API_KEY"),
+  "Content-Type": "application/json",
+  "X-CSRFTOKEN": Cypress.env("CSRF_TOKEN"),
+});
+
 Cypress.Commands.add("getNomeServidor", (valor) => {
   let rf = valor === true ? `${Cypress.env("REGISTRO_FUNCIONAL")}` : "0000000";
   return cy.request({
@@ -168,3 +175,53 @@ Cypress.Commands.add(
     });
   },
 );
+
+Cypress.Commands.add("postFuncionariosBuscarPorListaLogin", (body) => {
+  return cy.request({
+    method: "POST",
+    url: `${Cypress.env("API_URL")}/api/funcionarios/BuscarPorListaLogin`,
+    headers: headersPost(),
+    body: body,
+    failOnStatusCode: false,
+  });
+});
+
+Cypress.Commands.add("postFuncionariosBuscarTurmasElegiveis", (body) => {
+  return cy.request({
+    method: "POST",
+    url: `${Cypress.env("API_URL")}/api/funcionarios/BuscarTurmasElegiveis`,
+    headers: headersPost(),
+    body: body,
+    failOnStatusCode: false,
+  });
+});
+
+Cypress.Commands.add("postFuncionariosAdminsSme", (body) => {
+  return cy.request({
+    method: "POST",
+    url: `${Cypress.env("API_URL")}/api/funcionarios/admins/sme`,
+    headers: headersPost(),
+    body: body,
+    failOnStatusCode: false,
+  });
+});
+
+Cypress.Commands.add("postFuncionariosSupervisores", (codigoDre, body) => {
+  return cy.request({
+    method: "POST",
+    url: `${Cypress.env("API_URL")}/api/funcionarios/supervisores/${codigoDre}`,
+    headers: headersPost(),
+    body: body,
+    failOnStatusCode: false,
+  });
+});
+
+Cypress.Commands.add("postFuncionariosTurmas", (body) => {
+  return cy.request({
+    method: "POST",
+    url: `${Cypress.env("API_URL")}/api/funcionarios/turmas`,
+    headers: headersPost(),
+    body: body,
+    failOnStatusCode: false,
+  });
+});
