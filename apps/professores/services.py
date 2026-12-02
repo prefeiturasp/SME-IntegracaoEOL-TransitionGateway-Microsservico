@@ -360,6 +360,16 @@ def get_cargos() -> Any:
     return _client.json_or_none(resp)
 
 
+def get_tipos_concurso() -> Any:
+    """Consulta os tipos de concurso no MS-Professores.
+
+    Returns:
+        Lista de tipos de concurso ou ausência de conteúdo.
+    """
+    resp = _client.get(f"{_BASE}/cargos/concurso/tipos/")
+    return _client.json_or_none(resp)
+
+
 def get_funcionarios_por_lista_login(logins: list[str]) -> Any:
     """Retorna funcionarios pelos logins informados.
 
