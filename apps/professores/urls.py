@@ -63,6 +63,7 @@ from apps.professores.views import (
     ProfessorVerificarRecorrenciaDatasIsoView,
     ProfessorVerificarRecorrenciaDatasView,
     ProfessorView,
+    TiposConcursoView,
     UsuariosConectaFormacaoView,
     ValidadeProfessorView,
 )
@@ -105,6 +106,7 @@ urlpatterns = [
         name="professor-busca-rf",
     ),
     path("cargos", CargosView.as_view(), name="cargos-listar"),
+    path("concurso/tipos", TiposConcursoView.as_view(), name="concurso-tipos"),
     path(
         "funcionarios/turmas/<str:codigo_turma>/disciplinas",
         FuncionarioTurmaDisciplinasView.as_view(),
