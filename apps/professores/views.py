@@ -80,6 +80,7 @@ from apps.professores.serializers import (
     ProfessorTurmaAtribuidaSimplificadaSerializer,
     ProfessorTurmaSerializer,
     SupervisorLegadoSerializer,
+    TipoConcursoSerializer,
     TurmaAtribuidaProfessorSerializer,
     TurmaElegivelLegadoSerializer,
     TurmasAtribuidasLegadoSerializer,
@@ -2460,6 +2461,46 @@ class CargosView(ProfessoresAPIView):
         if not _is_lista_dicionarios(data):
             return detail_response(_MSG_RESPOSTA_INVALIDA_API, 502)
         return Response(CargoSerializer(data, many=True).data)
+
+
+class TiposConcursoView(ProfessoresAPIView):
+    """Lista os tipos de concurso."""
+
+    @extend_schema(
+        tags=["Concurso"],
+        description="Lista os tipos de concurso.",
+        responses={
+            200: TipoConcursoSerializer(many=True),
+            502: dict,
+            503: dict,
+        },
+    )
+    def get(self, _request: Request) -> Response:
+        """Retorna os tipos de concurso no contrato legado.
+
+        Args:
+            _request: Requisição HTTP recebida pela API.
+
+        Returns:
+            Lista de tipos de concurso ou resposta de erro da integração.
+        """
+        try:
+            data = services.get_tipos_concurso()
+        except httpx.HTTPStatusError as exc:
+            return api_error_response_status_livre(exc)
+        if data is None:
+            data = []
+        if not _is_lista_dicionarios(data) or any(
+            not isinstance(item.get("cargos"), list)
+            or any(
+                not isinstance(item.get(campo), str)
+                for campo in ("codigo", "descricao", "numero_processo")
+            )
+            or any(type(cargo) is not int for cargo in item["cargos"])
+            for item in data
+        ):
+            return detail_response(_MSG_RESPOSTA_INVALIDA_API, 502)
+        return Response(TipoConcursoSerializer(data, many=True).data)
 
 
 class CargosFuncionarioView(ProfessoresAPIView):

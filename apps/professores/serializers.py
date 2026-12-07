@@ -1040,6 +1040,15 @@ class CargoSerializer(serializers.Serializer):
     nomeCargo = serializers.CharField(source="nome_cargo")
 
 
+class TipoConcursoSerializer(serializers.Serializer):
+    """Serializa um tipo de concurso no contrato legado."""
+
+    codigo = serializers.CharField()
+    descricao = serializers.CharField(allow_blank=True)
+    numeroProcesso = serializers.CharField(source="numero_processo")
+    cargos = serializers.ListField(child=serializers.IntegerField())
+
+
 class CargoFuncionarioConectaSerializer(serializers.Serializer):
     """Serializa cargos por registro funcional."""
 

@@ -1040,6 +1040,61 @@ class CargosViewTest(SimpleTestCase):
         self.assertEqual(resp.status_code, status.HTTP_403_FORBIDDEN)
 
 
+class TiposConcursoViewTest(SimpleTestCase):
+    """Valida a listagem de tipos de concurso."""
+
+    @patch("apps.professores.views.services.get_tipos_concurso")
+    def test_200_retorna_tipos_concurso(self, mock_service: MagicMock) -> None:
+        """Retorna os tipos de concurso no contrato legado."""
+        mock_service.return_value = [
+            {
+                "codigo": "01",
+                "descricao": "",
+                "numero_processo": "123",
+                "cargos": [10, 20],
+            },
+        ]
+
+        resp = _cliente_autenticado().get("/api/concurso/tipos")
+
+        self.assertEqual(resp.status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            resp.json(),
+            [
+                {
+                    "codigo": "01",
+                    "descricao": "",
+                    "numeroProcesso": "123",
+                    "cargos": [10, 20],
+                },
+            ],
+        )
+        mock_service.assert_called_once_with()
+
+    @patch("apps.professores.views.services.get_tipos_concurso")
+    def test_200_sem_tipos_de_concurso(self, mock_service: MagicMock) -> None:
+        """Retorna uma lista vazia quando o MS-Professores não envia dados."""
+        for data in ([], None):
+            with self.subTest(data=data):
+                mock_service.return_value = data
+
+                resp = _cliente_autenticado().get("/api/concurso/tipos")
+
+                self.assertEqual(resp.status_code, status.HTTP_200_OK)
+                self.assertEqual(resp.json(), [])
+
+    @patch("apps.professores.views.services.get_tipos_concurso")
+    def test_502_resposta_invalida(self, mock_service: MagicMock) -> None:
+        """Retorna 502 quando a resposta do MS-Professores é inválida."""
+        for data in ({"tipos": []}, [{"codigo": "01"}]):
+            with self.subTest(data=data):
+                mock_service.return_value = data
+
+                resp = _cliente_autenticado().get("/api/concurso/tipos")
+
+                self.assertEqual(resp.status_code, status.HTTP_502_BAD_GATEWAY)
+
+
 class CargosFuncionarioViewTest(SimpleTestCase):
     """Valida cargos por registro funcional."""
 
