@@ -249,3 +249,76 @@ Cypress.Commands.add(
     });
   },
 );
+
+Cypress.Commands.add(
+  "getTotalAlunosAtivosPeriodo",
+  (anoTurma, anoLetivo, dataInicio, dataFim) => {
+    return cy.request({
+      method: "GET",
+      url: `${Cypress.env("API_URL")}/api/alunos/ativos/anos/${anoTurma}/anos-letivos/${anoLetivo}/inicio/${dataInicio}/fim/${dataFim}`,
+      headers: {
+        accept: "application/json",
+        [Cypress.env("API_KEY_HEADER")]: Cypress.env("API_KEY"),
+      },
+      failOnStatusCode: false,
+    });
+  },
+);
+
+Cypress.Commands.add("getTurmasSrmERegularAluno", (codigoAluno) => {
+  return cy.request({
+    method: "GET",
+    url: `${Cypress.env("API_URL")}/api/alunos/paee/turma-srm-e-regular/aluno/${codigoAluno}`,
+    headers: {
+      accept: "application/json",
+      [Cypress.env("API_KEY_HEADER")]: Cypress.env("API_KEY"),
+    },
+    failOnStatusCode: false,
+  });
+});
+
+Cypress.Commands.add("getDadosResponsavel", (cpfResponsavel) => {
+  return cy.request({
+    method: "GET",
+    url: `${Cypress.env("API_URL")}/api/alunos/responsaveis/${cpfResponsavel}`,
+    headers: {
+      accept: "application/json",
+      [Cypress.env("API_KEY_HEADER")]: Cypress.env("API_KEY"),
+    },
+    failOnStatusCode: false,
+  });
+});
+
+Cypress.Commands.add(
+  "getAlunosAutocompleteUeAnoLetivo",
+  (codigoUe, anoLetivo, porSituacao = false) => {
+    const sufixo = porSituacao ? "/autocomplete-por-situacao" : "/autocomplete";
+    return cy.request({
+      method: "GET",
+      url: `${Cypress.env(
+        "API_URL",
+      )}/api/alunos/ues/${codigoUe}/anosLetivos/${anoLetivo}${sufixo}`,
+      qs: porSituacao ? { somente_ativos: true } : {},
+      headers: {
+        accept: "application/json",
+        [Cypress.env("API_KEY_HEADER")]: Cypress.env("API_KEY"),
+      },
+      failOnStatusCode: false,
+    });
+  },
+);
+
+Cypress.Commands.add("getAlunosAutocompleteAtivos", (codigoUe, nomeAluno) => {
+  return cy.request({
+    method: "GET",
+    url: `${Cypress.env(
+      "API_URL",
+    )}/api/alunos/ues/${codigoUe}/autocomplete/ativos`,
+    qs: { alunoNome: nomeAluno },
+    headers: {
+      accept: "application/json",
+      [Cypress.env("API_KEY_HEADER")]: Cypress.env("API_KEY"),
+    },
+    failOnStatusCode: false,
+  });
+});
