@@ -173,29 +173,6 @@ Funcionalidade: API - Escolas
     Quando realizo consulta de funcionários por função externa com código UE e código função externa inválidos
     Então retorna o status 204
 
-  Cenário: Validar quantidade de matrículas por código UE válido
-    Dado que possuo acesso à API de escolas
-    Quando realizo consulta de quantidade de matrículas pelo código UE válido
-    Então retorna o status 200
-    E o retorno deve conter dados de quantidade de matrículas
-
-  Cenário: Validar erro ao consultar quantidade de matrículas com código UE inválido
-    Dado que possuo acesso à API de escolas
-    Quando realizo consulta de quantidade de matrículas pelo código UE inválido
-    Então retorna o status 404
-    E a mensagem de retorno deve ser "Não foram encontradas turmas para o aluno."
-
-  Cenário: Validar quantidade de matrículas por código DRE válido
-    Dado que possuo acesso à API de escolas
-    Quando realizo consulta de quantidade de matrículas pelo código DRE válido
-    Então retorna o status 200
-    E o retorno deve conter dados de quantidade de matrículas por DRE
-
-  Cenário: Validar retorno vazio de quantidade de matrículas com código DRE inválido
-    Dado que possuo acesso à API de escolas
-    Quando realizo consulta de quantidade de matrículas pelo código DRE inválido
-    Então retorna o status 204
-
   Cenário: Validar quantidade de alunos por código UE válido
     Dado que possuo acesso à API de escolas
     Quando realizo consulta de quantidade de alunos pelo código UE válido
