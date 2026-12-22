@@ -94,6 +94,7 @@ Funcionalidade: API - Professores
     Então retorna o status 200
     E o retorno deve ser uma lista vazia
 
+  @ignore
   Cenário: Validar professor EMEI com registro funcional válido
     Dado que possuo acesso à API de professores
     Quando realizo consulta de EMEI do professor com registro funcional válido

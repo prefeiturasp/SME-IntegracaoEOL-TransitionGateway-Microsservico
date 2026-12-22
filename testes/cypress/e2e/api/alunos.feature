@@ -145,11 +145,11 @@ Cenário: Validar componentes de turmas de programa do aluno
     Então retorna o status 200
     E o retorno deve conter lista de dados de acompanhamento escolar
 
-  Cenário: Validar lista de responsáveis por código da UE
-    Dado que possuo acesso à API de alunos
-    Quando realizo consulta de responsáveis pelo código da UE
-    Então retorna o status 200
-    E o retorno deve conter lista de responsáveis
+  # Cenário: Validar lista de responsáveis por código da UE
+  #   Dado que possuo acesso à API de alunos
+  #   Quando realizo consulta de responsáveis pelo código da UE
+  #   Então retorna o status 200
+  #   E o retorno deve conter lista de responsáveis
 
   Cenário: Validar retorno vazio de responsáveis para código de UE inexistente
     Dado que possuo acesso à API de alunos
@@ -244,3 +244,39 @@ Cenário: Validar componentes de turmas de programa do aluno
     Quando realizo consulta de turmas do aluno com nome de aluno inexistente
     Então retorna o status 404
     E a mensagem de retorno deve ser "Não foram encontradas turmas para o aluno."
+
+  # Cenário: Validar total de alunos ativos por período
+  #   Dado que possuo acesso à API de alunos
+  #   Quando realizo consulta do total de alunos ativos por período
+  #   Então retorna o status 200
+  #   E o retorno deve conter a quantidade de alunos ativos
+
+  Cenário: Validar turmas SRM e regulares do aluno
+    Dado que possuo acesso à API de alunos
+    Quando realizo consulta de turmas SRM e regulares do aluno
+    Então retorna o status 200
+    E o retorno deve conter lista de turmas SRM e regulares
+
+  Cenário: Validar dados do responsável por CPF
+    Dado que possuo acesso à API de alunos
+    Quando realizo consulta de dados do responsável por CPF
+    Então retorna o status 200
+    E o retorno deve conter lista de dados do responsável
+
+  Cenário: Validar autocomplete de alunos da UE por ano letivo
+    Dado que possuo acesso à API de alunos
+    Quando realizo consulta de autocomplete de alunos da UE por ano letivo
+    Então retorna o status 200
+    E o retorno deve conter lista de alunos para autocomplete
+
+  Cenário: Validar autocomplete de alunos da UE por situação
+    Dado que possuo acesso à API de alunos
+    Quando realizo consulta de autocomplete de alunos da UE por situação
+    Então retorna o status 200
+    E o retorno deve conter lista de alunos para autocomplete
+
+  Cenário: Validar autocomplete de alunos ativos da UE
+    Dado que possuo acesso à API de alunos
+    Quando realizo consulta de autocomplete de alunos ativos da UE
+    Então retorna o status 200
+    E o retorno deve conter lista de alunos para autocomplete

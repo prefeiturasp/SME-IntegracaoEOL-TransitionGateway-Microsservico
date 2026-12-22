@@ -255,6 +255,45 @@ When(
   },
 );
 
+When("realizo consulta do total de alunos ativos por período", () => {
+  cy.getTotalAlunosAtivosPeriodo(
+    Cypress.env("TURMA_ANO"),
+    Cypress.env("ANO_LETIVO"),
+    Cypress.env("DATA_INICIO"),
+    Cypress.env("DATA_FIM"),
+  ).as("response");
+});
+
+When("realizo consulta de turmas SRM e regulares do aluno", () => {
+  cy.getTurmasSrmERegularAluno(Cypress.env("CODIGO_ALUNO")).as("response");
+});
+
+When("realizo consulta de dados do responsável por CPF", () => {
+  cy.getDadosResponsavel(Cypress.env("CPF_RESPONSAVEL")).as("response");
+});
+
+When("realizo consulta de autocomplete de alunos da UE por ano letivo", () => {
+  cy.getAlunosAutocompleteUeAnoLetivo(
+    Cypress.env("UE_CODIGO"),
+    Cypress.env("ANO_LETIVO"),
+  ).as("response");
+});
+
+When("realizo consulta de autocomplete de alunos da UE por situação", () => {
+  cy.getAlunosAutocompleteUeAnoLetivo(
+    Cypress.env("UE_CODIGO"),
+    Cypress.env("ANO_LETIVO"),
+    true,
+  ).as("response");
+});
+
+When("realizo consulta de autocomplete de alunos ativos da UE", () => {
+  cy.getAlunosAutocompleteAtivos(
+    Cypress.env("UE_CODIGO"),
+    Cypress.env("NOME_ALUNO"),
+  ).as("response");
+});
+
 And("o retorno deve conter dados de SRM PAEE", () => {
   cy.get("@response").then((response) => {
     if (response.status === 200) {
@@ -497,6 +536,46 @@ And("o retorno deve conter lista de turmas do aluno", () => {
       if (response.body.length > 0) {
         expect(response.body).not.be.empty;
       }
+    }
+  });
+});
+
+And("o retorno deve conter a quantidade de alunos ativos", () => {
+  cy.get("@response").then((response) => {
+    expect(response.body).to.be.a("number");
+    expect(response.body).to.be.at.least(0);
+  });
+});
+
+And("o retorno deve conter lista de turmas SRM e regulares", () => {
+  cy.get("@response").then((response) => {
+    expect(response.body).to.be.an("array");
+    if (response.body.length > 0) {
+      expect(response.body[0]).to.have.property("codigoAluno");
+      expect(response.body[0]).to.have.property("codigoTurma");
+      expect(response.body[0]).to.have.property("anoLetivo");
+    }
+  });
+});
+
+And("o retorno deve conter lista de dados do responsável", () => {
+  cy.get("@response").then((response) => {
+    expect(response.body).to.be.an("array");
+    if (response.body.length > 0) {
+      expect(response.body[0]).to.have.property("cpf");
+      expect(response.body[0]).to.have.property("nome");
+      expect(response.body[0]).to.have.property("codigoAluno");
+    }
+  });
+});
+
+And("o retorno deve conter lista de alunos para autocomplete", () => {
+  cy.get("@response").then((response) => {
+    expect(response.body).to.be.an("array");
+    if (response.body.length > 0) {
+      expect(response.body[0]).to.have.property("codigoAluno");
+      expect(response.body[0]).to.have.property("nomeAluno");
+      expect(response.body[0]).to.have.property("codigoTurma");
     }
   });
 });
