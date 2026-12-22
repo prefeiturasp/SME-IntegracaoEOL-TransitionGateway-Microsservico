@@ -5,6 +5,7 @@ if (Cypress.env("allure") !== false) {
 // Comandos
 import "./commands_api/commands_professores";
 import "./commands_api/commands_alunos";
+import "./commands_api/commands_matriculas";
 import "./commands_api/commands_escolas";
 import "./commands_api/commands_turmas";
 import "./commands_api/commands_funcionarios";

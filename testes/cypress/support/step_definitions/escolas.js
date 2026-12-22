@@ -452,60 +452,6 @@ And("o retorno deve conter lista de funcionários por função externa", () => {
   });
 });
 
-// Endpoint 9 - /api/matriculas/escolas/{codigoUe}/quantidades
-When(
-  "realizo consulta de quantidade de matrículas pelo código UE válido",
-  () => {
-    cy.getMatriculasEscolaQuantidades(Cypress.env("UE_CODIGO")).as("response");
-  },
-);
-
-When(
-  "realizo consulta de quantidade de matrículas pelo código UE inválido",
-  () => {
-    cy.getMatriculasEscolaQuantidades(Cypress.env("UE_CODIGO_INEXISTENTE")).as(
-      "response",
-    );
-  },
-);
-
-And("o retorno deve conter dados de quantidade de matrículas", () => {
-  cy.get("@response").then((response) => {
-    if (response.status === 200) {
-      expect(response.body).to.exist;
-      expect(response.body).to.not.be.empty;
-    }
-  });
-});
-
-// Endpoint 10 - /api/matriculas/escolas/dre/{dreCodigo}/quantidades
-When(
-  "realizo consulta de quantidade de matrículas pelo código DRE válido",
-  () => {
-    cy.getMatriculasEscolaDreQuantidades(Cypress.env("DRE_CODIGO")).as(
-      "response",
-    );
-  },
-);
-
-When(
-  "realizo consulta de quantidade de matrículas pelo código DRE inválido",
-  () => {
-    cy.getMatriculasEscolaDreQuantidades(
-      Cypress.env("DRE_CODIGO_INEXISTENTE"),
-    ).as("response");
-  },
-);
-
-And("o retorno deve conter dados de quantidade de matrículas por DRE", () => {
-  cy.get("@response").then((response) => {
-    if (response.status === 200) {
-      expect(response.body).to.exist;
-      expect(response.body).to.not.be.empty;
-    }
-  });
-});
-
 // Endpoint 11 - /api/escolas/{codigoUe}/alunos/quantidade/
 When("realizo consulta de quantidade de alunos pelo código UE válido", () => {
   cy.getEscolaAlunosQuantidade(Cypress.env("UE_CODIGO")).as("response");
