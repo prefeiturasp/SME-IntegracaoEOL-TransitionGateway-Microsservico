@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="../../../_static/alabaster.css?v=27fed22d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-    <script src="../../../_static/documentation_options.js?v=2346ddef"></script>
+    <script src="../../../_static/documentation_options.js?v=ba7e5815"></script>
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/translations.js?v=71a39b36"></script>
@@ -39,7 +39,13 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">httpx</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">drf_spectacular.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenApiTypes</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">drf_spectacular.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenApiParameter</span><span class="p">,</span> <span class="n">extend_schema</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">drf_spectacular.utils</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">OpenApiExample</span><span class="p">,</span>
+    <span class="n">OpenApiParameter</span><span class="p">,</span>
+    <span class="n">OpenApiResponse</span><span class="p">,</span>
+    <span class="n">PolymorphicProxySerializer</span><span class="p">,</span>
+    <span class="n">extend_schema</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework</span><span class="w"> </span><span class="kn">import</span> <span class="n">status</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.request</span><span class="w"> </span><span class="kn">import</span> <span class="n">Request</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.response</span><span class="w"> </span><span class="kn">import</span> <span class="n">Response</span>
@@ -62,6 +68,7 @@
     <span class="n">UnidadeEducacionalSerializer</span><span class="p">,</span>
     <span class="n">UnidadeEolSerializer</span><span class="p">,</span>
     <span class="n">UnidadeParceiraSerializer</span><span class="p">,</span>
+    <span class="n">UnidadesQuerySerializer</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">apps.professores</span><span class="w"> </span><span class="kn">import</span> <span class="n">services</span> <span class="k">as</span> <span class="n">professores_services</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">apps.professores.serializers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProfessorEscolaLegadoSerializer</span>
@@ -71,6 +78,7 @@
 <span class="n">_DOMINIO_INSTITUCIONAL</span> <span class="o">=</span> <span class="s2">"institucional"</span>
 <span class="n">_DOMINIO_PROFESSORES</span> <span class="o">=</span> <span class="s2">"professores"</span>
 <span class="n">_MSG_CODIGO_ESCOLA_OBRIGATORIO</span> <span class="o">=</span> <span class="s2">"Código EOL da escola obrigatório."</span>
+<span class="n">_UNIDADES_POR_DRE_RETORNOS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"completo"</span><span class="p">,</span> <span class="s2">"codigos"</span><span class="p">,</span> <span class="s2">"integracao"</span><span class="p">)</span>
 
 <span class="n">_ESCOLA_RESUMO_CAMPOS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"codigoEscola"</span><span class="p">,</span>
@@ -300,11 +308,13 @@
 <span class="w">    </span><span class="sd">"""Lista escolas vinculadas a uma DRE."""</span>
 
     <span class="nd">@extend_schema</span><span class="p">(</span>
+        <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">tags</span><span class="o">=</span><span class="n">_TAG_DRE</span><span class="p">,</span>
         <span class="n">summary</span><span class="o">=</span><span class="s2">"Escolas de uma DRE"</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
-            <span class="s2">"Retorna lista das unidades educacionais vinculadas "</span>
-            <span class="s2">"à Diretoria Regional de Educação informada.</span><span class="se">\n\n</span><span class="s2">"</span>
+            <span class="s2">"DEPRECADO — use "</span>
+            <span class="s2">"`GET /api/DREs/</span><span class="si">{codigoEolDRE}</span><span class="s2">/escolas"</span>
+            <span class="s2">"/?tipo_escola=</span><span class="si">{tipoEscola}</span><span class="s2">&amp;formato_sigpae=</span><span class="si">{formatoSigpae}</span><span class="s2">`.</span><span class="se">\n\n</span><span class="s2">"</span>
             <span class="s2">"Contrato D06: `GET /api/DREs/</span><span class="si">{codigoEolDRE}</span><span class="s2">/escola`."</span>
         <span class="p">),</span>
         <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
@@ -335,11 +345,13 @@
 <span class="w">    </span><span class="sd">"""Lista escolas de uma DRE no formato SIGPAE."""</span>
 
     <span class="nd">@extend_schema</span><span class="p">(</span>
+        <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">tags</span><span class="o">=</span><span class="n">_TAG_DRE</span><span class="p">,</span>
         <span class="n">summary</span><span class="o">=</span><span class="s2">"Escolas SIGPAE de uma DRE"</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
-            <span class="s2">"Retorna lista de unidades educacionais de uma DRE "</span>
-            <span class="s2">"no formato esperado pelo SIGPAE.</span><span class="se">\n\n</span><span class="s2">"</span>
+            <span class="s2">"DEPRECADO — use "</span>
+            <span class="s2">"`GET /api/DREs/</span><span class="si">{codigoEolDRE}</span><span class="s2">/escolas"</span>
+            <span class="s2">"/?tipo_escola=</span><span class="si">{tipoEscola}</span><span class="s2">&amp;formato_sigpae=</span><span class="si">{formatoSigpae}</span><span class="s2">`.</span><span class="se">\n\n</span><span class="s2">"</span>
             <span class="s2">"Contrato D09: `GET /api/dres/</span><span class="si">{codigoEolDRE}</span><span class="s2">/escola/Sigpae/`."</span>
         <span class="p">),</span>
         <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
@@ -418,17 +430,100 @@
 
 
 
+<div class="viewcode-block" id="EscolasPorDREeTipoeSigpaeView">
+<a class="viewcode-back" href="../../../api.html#apps.institucional.views.EscolasPorDREeTipoeSigpaeView">[documentos]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EscolasPorDREeTipoeSigpaeView</span><span class="p">(</span><span class="n">InstitucionalAPIView</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Lista escolas de uma DRE de acordo com filtros."""</span>
+
+    <span class="nd">@extend_schema</span><span class="p">(</span>
+        <span class="n">tags</span><span class="o">=</span><span class="n">_TAG_DRE</span><span class="p">,</span>
+        <span class="n">summary</span><span class="o">=</span><span class="s2">"Escolas de uma DRE por tipo e/ou escolas no formato SIGPAE."</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Retorna lista de unidades educacionais vinculadas de acordo"</span>
+            <span class="s2">" com o filtro utilzado.</span><span class="se">\n\n</span><span class="s2">"</span>
+            <span class="s2">"Contrato D12: "</span>
+            <span class="s2">"`GET /api/DREs/</span><span class="si">{codigoEolDRE}</span><span class="s2">/escolas/`"</span>
+        <span class="p">),</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
+            <span class="n">OpenApiParameter</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="s2">"codigo_eol_dre"</span><span class="p">,</span>
+                <span class="n">location</span><span class="o">=</span><span class="n">OpenApiParameter</span><span class="o">.</span><span class="n">PATH</span><span class="p">,</span>
+                <span class="n">description</span><span class="o">=</span><span class="s2">"Código EOL da DRE"</span><span class="p">,</span>
+                <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">OpenApiParameter</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="s2">"tipo_escola"</span><span class="p">,</span>
+                <span class="n">location</span><span class="o">=</span><span class="n">OpenApiParameter</span><span class="o">.</span><span class="n">QUERY</span><span class="p">,</span>
+                <span class="n">description</span><span class="o">=</span><span class="s2">"Código do tipo de escola"</span><span class="p">,</span>
+                <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">OpenApiParameter</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="s2">"formato_sigpae"</span><span class="p">,</span>
+                <span class="n">location</span><span class="o">=</span><span class="n">OpenApiParameter</span><span class="o">.</span><span class="n">QUERY</span><span class="p">,</span>
+                <span class="n">description</span><span class="o">=</span><span class="s2">"Indica se as escolas devem"</span>
+                <span class="s2">" ser filtradas no formato SIGPAE"</span><span class="p">,</span>
+                <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="nb">type</span><span class="o">=</span><span class="nb">bool</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">],</span>
+        <span class="n">responses</span><span class="o">=</span><span class="p">{</span><span class="mi">200</span><span class="p">:</span> <span class="n">EscolaSigpaeSerializer</span><span class="p">(</span><span class="n">many</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="mi">404</span><span class="p">:</span> <span class="kc">None</span><span class="p">},</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">_request</span><span class="p">:</span> <span class="n">Request</span><span class="p">,</span>
+        <span class="n">codigo_eol_dre</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Response</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Retorna escolas por DRE, filtradas por tipo ou no formato SIGPAE."""</span>
+        <span class="n">funcoes_formato</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="kc">False</span><span class="p">:</span> <span class="n">_filtrar_escola_por_dre_tipo</span><span class="p">,</span>
+            <span class="kc">True</span><span class="p">:</span> <span class="n">_filtrar_escola_sigpae</span><span class="p">,</span>
+        <span class="p">}</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">codigo_eol_dre</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">return</span> <span class="n">Response</span><span class="p">(</span>
+                <span class="s2">"Código EOL da DRE obrigatório."</span><span class="p">,</span>
+                <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_400_BAD_REQUEST</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="n">parametros</span> <span class="o">=</span> <span class="n">_request</span><span class="o">.</span><span class="n">query_params</span><span class="o">.</span><span class="n">dict</span><span class="p">()</span>
+        <span class="n">formato_sigpae</span> <span class="o">=</span> <span class="n">parametros</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"formato_sigpae"</span><span class="p">,</span> <span class="s2">"false"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"true"</span>
+        <span class="n">tipo_escola</span> <span class="o">=</span> <span class="n">parametros</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tipo_escola"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">funcoes_formato</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">formato_sigpae</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Response</span><span class="p">(</span>
+                <span class="s2">"Formato inválido. Use 'true' ou 'false'."</span><span class="p">,</span>
+                <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_400_BAD_REQUEST</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">services</span><span class="o">.</span><span class="n">get_escolas_por_dre_tipo</span><span class="p">(</span>
+                <span class="n">codigo_eol_dre</span><span class="p">,</span> <span class="n">tipo_escola</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="n">httpx</span><span class="o">.</span><span class="n">HTTPStatusError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">exc</span><span class="o">.</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">404</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_404_NOT_FOUND</span><span class="p">)</span>
+            <span class="k">raise</span>
+        <span class="c1"># Regra mais comum entre os endpoints consolidados</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Response</span><span class="p">([],</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_200_OK</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Response</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">funcoes_formato</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">formato_sigpae</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">)(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">data</span><span class="p">]</span>
+        <span class="p">)</span></div>
+
+
+
 <div class="viewcode-block" id="EscolasPorDREeTipoView">
 <a class="viewcode-back" href="../../../api.html#apps.institucional.views.EscolasPorDREeTipoView">[documentos]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">EscolasPorDREeTipoView</span><span class="p">(</span><span class="n">InstitucionalAPIView</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Lista escolas de uma DRE por tipo."""</span>
 
     <span class="nd">@extend_schema</span><span class="p">(</span>
+        <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">tags</span><span class="o">=</span><span class="n">_TAG_DRE</span><span class="p">,</span>
         <span class="n">summary</span><span class="o">=</span><span class="s2">"Escolas de uma DRE por tipo"</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
-            <span class="s2">"Retorna lista de unidades educacionais vinculadas à DRE "</span>
-            <span class="s2">"filtradas pelo tipo de escola informado.</span><span class="se">\n\n</span><span class="s2">"</span>
+            <span class="s2">"DEPRECADO — use "</span>
+            <span class="s2">"`GET /api/DREs/</span><span class="si">{codigoEolDRE}</span><span class="s2">/escolas"</span>
+            <span class="s2">"/?tipo_escola=</span><span class="si">{tipoEscola}</span><span class="s2">&amp;formato_sigpae=</span><span class="si">{formatoSigpae}</span><span class="s2">`.</span><span class="se">\n\n</span><span class="s2">"</span>
             <span class="s2">"Contrato D05: "</span>
             <span class="s2">"`GET /api/DREs/</span><span class="si">{codigoEolDRE}</span><span class="s2">/escolas/</span><span class="si">{tipoEscola}</span><span class="s2">`."</span>
         <span class="p">),</span>
@@ -563,15 +658,176 @@
         <span class="p">)</span>
 
 
+<div class="viewcode-block" id="UnidadesPorDreConsolidadaView">
+<a class="viewcode-back" href="../../../api.html#apps.institucional.views.UnidadesPorDreConsolidadaView">[documentos]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UnidadesPorDreConsolidadaView</span><span class="p">(</span><span class="n">InstitucionalAPIView</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Lista unidades de uma DRE em três formatos de resposta."""</span>
+
+    <span class="nd">@extend_schema</span><span class="p">(</span>
+        <span class="n">tags</span><span class="o">=</span><span class="n">_TAG_DRE</span><span class="p">,</span>
+        <span class="n">summary</span><span class="o">=</span><span class="s2">"Unidades de uma DRE por formato de retorno"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Retorna unidades completas (`completo`), códigos EOL "</span>
+            <span class="s2">"(`codigos`) ou os campos codigoUe, nomeUe e codigoIntegracao "</span>
+            <span class="s2">"(`integracao`). O formato padrão é completo. Consultas sem "</span>
+            <span class="s2">"resultados retornam 200 com lista vazia.</span><span class="se">\n\n</span><span class="s2">"</span>
+            <span class="s2">"Contrato D13: "</span>
+            <span class="s2">"`GET /api/DREs/</span><span class="si">{codigo_eol_dre}</span><span class="s2">/unidades/consolidadas`."</span>
+        <span class="p">),</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
+            <span class="n">OpenApiParameter</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="s2">"codigo_eol_dre"</span><span class="p">,</span>
+                <span class="n">location</span><span class="o">=</span><span class="n">OpenApiParameter</span><span class="o">.</span><span class="n">PATH</span><span class="p">,</span>
+                <span class="n">description</span><span class="o">=</span><span class="s2">"Código EOL da DRE"</span><span class="p">,</span>
+                <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">OpenApiParameter</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="s2">"retorno"</span><span class="p">,</span>
+                <span class="n">location</span><span class="o">=</span><span class="n">OpenApiParameter</span><span class="o">.</span><span class="n">QUERY</span><span class="p">,</span>
+                <span class="n">description</span><span class="o">=</span><span class="s2">"Formato da resposta"</span><span class="p">,</span>
+                <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span>
+                <span class="n">enum</span><span class="o">=</span><span class="n">_UNIDADES_POR_DRE_RETORNOS</span><span class="p">,</span>
+                <span class="n">default</span><span class="o">=</span><span class="s2">"completo"</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">],</span>
+        <span class="n">responses</span><span class="o">=</span><span class="p">{</span>
+            <span class="mi">200</span><span class="p">:</span> <span class="n">OpenApiResponse</span><span class="p">(</span>
+                <span class="n">response</span><span class="o">=</span><span class="p">{</span>
+                    <span class="s2">"anyOf"</span><span class="p">:</span> <span class="p">[</span>
+                        <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"array"</span><span class="p">,</span> <span class="s2">"items"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"object"</span><span class="p">}},</span>
+                        <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"array"</span><span class="p">,</span> <span class="s2">"items"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">}},</span>
+                        <span class="p">{</span>
+                            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"array"</span><span class="p">,</span>
+                            <span class="s2">"items"</span><span class="p">:</span> <span class="p">{</span>
+                                <span class="s2">"$ref"</span><span class="p">:</span> <span class="p">(</span>
+                                    <span class="s2">"#/components/schemas/"</span>
+                                    <span class="s2">"UnidadeCodigoIntegracao"</span>
+                                <span class="p">)</span>
+                            <span class="p">},</span>
+                        <span class="p">},</span>
+                    <span class="p">]</span>
+                <span class="p">},</span>
+                <span class="n">description</span><span class="o">=</span><span class="s2">"Lista de unidades no formato solicitado."</span><span class="p">,</span>
+                <span class="n">examples</span><span class="o">=</span><span class="p">[</span>
+                    <span class="n">OpenApiExample</span><span class="p">(</span>
+                        <span class="s2">"Completo"</span><span class="p">,</span>
+                        <span class="n">summary</span><span class="o">=</span><span class="s2">"Completo"</span><span class="p">,</span>
+                        <span class="n">value</span><span class="o">=</span><span class="p">[</span>
+                            <span class="p">{</span>
+                                <span class="s2">"codigoEol"</span><span class="p">:</span> <span class="s2">"000001"</span><span class="p">,</span>
+                                <span class="s2">"nomeOficial"</span><span class="p">:</span> <span class="s2">"EMEF EXEMPLO"</span><span class="p">,</span>
+                                <span class="s2">"nomeNaoOficial"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                                <span class="s2">"tipoUnidadeAdmin"</span><span class="p">:</span> <span class="p">(</span>
+                                    <span class="s2">"DIRETORIA REGIONAL DE EDUCACAO"</span>
+                                <span class="p">),</span>
+                                <span class="s2">"tipoUE"</span><span class="p">:</span> <span class="p">(</span>
+                                    <span class="s2">"ESCOLA MUNICIPAL DE ENSINO FUNDAMENTAL"</span>
+                                <span class="p">),</span>
+                                <span class="s2">"logadouro"</span><span class="p">:</span> <span class="s2">"RUA EXEMPLO"</span><span class="p">,</span>
+                                <span class="s2">"numero"</span><span class="p">:</span> <span class="s2">"100"</span><span class="p">,</span>
+                                <span class="s2">"bairro"</span><span class="p">:</span> <span class="s2">"IPIRANGA"</span><span class="p">,</span>
+                                <span class="s2">"cep"</span><span class="p">:</span> <span class="mi">1310100</span><span class="p">,</span>
+                                <span class="s2">"distrito"</span><span class="p">:</span> <span class="s2">"IPIRANGA"</span><span class="p">,</span>
+                                <span class="s2">"subPrefeitura"</span><span class="p">:</span> <span class="s2">"IPIRANGA"</span><span class="p">,</span>
+                                <span class="s2">"nomeDre"</span><span class="p">:</span> <span class="s2">"DRE IPIRANGA"</span><span class="p">,</span>
+                                <span class="s2">"email"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                                <span class="s2">"telefone1"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                                <span class="s2">"telefone2"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                                <span class="s2">"anoConstrucao"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                                <span class="s2">"propriedade"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                                <span class="s2">"capacidadeVagasMatutino"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+                                <span class="s2">"capacidadeVagasVespertino"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+                                <span class="s2">"capacidadeVagasNoturno"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+                                <span class="s2">"capacidadeVagasIntermediario"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+                                <span class="s2">"capacidadeVagasIntegral"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+                                <span class="s2">"capacidadeVagasTotal"</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span>
+                                <span class="s2">"organizacaoParceira"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                                <span class="s2">"quantidadeDeFuncionarios"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span>
+                                <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ATIVO"</span><span class="p">,</span>
+                                <span class="s2">"subprefeituraId"</span><span class="p">:</span> <span class="mi">13</span><span class="p">,</span>
+                                <span class="s2">"tipoUnidadeAdmId"</span><span class="p">:</span> <span class="mi">24</span><span class="p">,</span>
+                            <span class="p">}</span>
+                        <span class="p">],</span>
+                        <span class="n">response_only</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="p">),</span>
+                    <span class="n">OpenApiExample</span><span class="p">(</span>
+                        <span class="s2">"Codigos"</span><span class="p">,</span>
+                        <span class="n">summary</span><span class="o">=</span><span class="s2">"Códigos"</span><span class="p">,</span>
+                        <span class="n">value</span><span class="o">=</span><span class="p">[</span><span class="s2">"000001"</span><span class="p">,</span> <span class="s2">"000002"</span><span class="p">],</span>
+                        <span class="n">response_only</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="p">),</span>
+                    <span class="n">OpenApiExample</span><span class="p">(</span>
+                        <span class="s2">"Integracao"</span><span class="p">,</span>
+                        <span class="n">summary</span><span class="o">=</span><span class="s2">"Integração"</span><span class="p">,</span>
+                        <span class="n">value</span><span class="o">=</span><span class="p">[</span>
+                            <span class="p">{</span>
+                                <span class="s2">"codigoUe"</span><span class="p">:</span> <span class="s2">"000001"</span><span class="p">,</span>
+                                <span class="s2">"nomeUe"</span><span class="p">:</span> <span class="s2">"EMEF EXEMPLO"</span><span class="p">,</span>
+                                <span class="s2">"codigoIntegracao"</span><span class="p">:</span> <span class="s2">"INT001"</span><span class="p">,</span>
+                            <span class="p">},</span>
+                            <span class="p">{</span>
+                                <span class="s2">"codigoUe"</span><span class="p">:</span> <span class="s2">"000002"</span><span class="p">,</span>
+                                <span class="s2">"nomeUe"</span><span class="p">:</span> <span class="s2">"EMEF OUTRA"</span><span class="p">,</span>
+                                <span class="s2">"codigoIntegracao"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                            <span class="p">},</span>
+                        <span class="p">],</span>
+                        <span class="n">response_only</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="p">),</span>
+                <span class="p">],</span>
+            <span class="p">),</span>
+            <span class="mi">400</span><span class="p">:</span> <span class="n">OpenApiTypes</span><span class="o">.</span><span class="n">STR</span><span class="p">,</span>
+            <span class="mi">404</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">Request</span><span class="p">,</span> <span class="n">codigo_eol_dre</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Response</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Retorna unidades por DRE no formato selecionado."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">codigo_eol_dre</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">return</span> <span class="n">Response</span><span class="p">(</span>
+                <span class="s2">"Código EOL da DRE obrigatório."</span><span class="p">,</span>
+                <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_400_BAD_REQUEST</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="n">retorno</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">query_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"retorno"</span><span class="p">,</span> <span class="s2">"completo"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">retorno</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_UNIDADES_POR_DRE_RETORNOS</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Response</span><span class="p">(</span>
+                <span class="s2">"Retorno inválido. Use 'completo', 'codigos' ou 'integracao'."</span><span class="p">,</span>
+                <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_400_BAD_REQUEST</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">services</span><span class="o">.</span><span class="n">get_unidades_por_dre_consolidadas</span><span class="p">(</span>
+                <span class="n">codigo_eol_dre</span><span class="p">,</span> <span class="n">retorno</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="n">httpx</span><span class="o">.</span><span class="n">HTTPStatusError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">exc</span><span class="o">.</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">404</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_404_NOT_FOUND</span><span class="p">)</span>
+            <span class="k">raise</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Response</span><span class="p">([])</span>
+        <span class="k">if</span> <span class="n">retorno</span> <span class="o">==</span> <span class="s2">"integracao"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Response</span><span class="p">(</span>
+                <span class="p">[</span><span class="n">_filtrar_unidade_codigo_integracao</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span><span class="p">]</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">data</span><span class="p">)</span></div>
+
+
+
 <div class="viewcode-block" id="UesPorDREView">
 <a class="viewcode-back" href="../../../api.html#apps.institucional.views.UesPorDREView">[documentos]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">UesPorDREView</span><span class="p">(</span><span class="n">InstitucionalAPIView</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Lista códigos de UEs vinculadas à DRE."""</span>
 
     <span class="nd">@extend_schema</span><span class="p">(</span>
+        <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">tags</span><span class="o">=</span><span class="n">_TAG_DRE</span><span class="p">,</span>
         <span class="n">summary</span><span class="o">=</span><span class="s2">"Códigos de UEs de uma DRE"</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"DEPRECADO — use "</span>
+            <span class="s2">"`GET /api/DREs/</span><span class="si">{codigo_eol_dre}</span><span class="s2">/unidades/consolidadas"</span>
+            <span class="s2">"?retorno=codigos`.</span><span class="se">\n\n</span><span class="s2">"</span>
             <span class="s2">"Retorna lista de códigos de unidades educacionais vinculadas "</span>
             <span class="s2">"à Diretoria Regional de Educação informada.</span><span class="se">\n\n</span><span class="s2">"</span>
             <span class="s2">"Contrato D08: `GET /api/DREs/</span><span class="si">{dreCodigo}</span><span class="s2">/ues`."</span>
@@ -604,9 +860,13 @@
 <span class="w">    </span><span class="sd">"""Lista unidades administrativas vinculadas à DRE."""</span>
 
     <span class="nd">@extend_schema</span><span class="p">(</span>
+        <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">tags</span><span class="o">=</span><span class="n">_TAG_DRE</span><span class="p">,</span>
         <span class="n">summary</span><span class="o">=</span><span class="s2">"Unidades de uma DRE"</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"DEPRECADO — use "</span>
+            <span class="s2">"`GET /api/DREs/</span><span class="si">{codigo_eol_dre}</span><span class="s2">/unidades/consolidadas"</span>
+            <span class="s2">"?retorno=completo`.</span><span class="se">\n\n</span><span class="s2">"</span>
             <span class="s2">"Retorna lista completa de unidades administrativas vinculadas "</span>
             <span class="s2">"à Diretoria Regional de Educação informada.</span><span class="se">\n\n</span><span class="s2">"</span>
             <span class="s2">"Contrato D10: `GET /api/DREs/</span><span class="si">{dreCodigo}</span><span class="s2">/unidades`."</span>
@@ -639,9 +899,13 @@
 <span class="w">    </span><span class="sd">"""Lista UEs com código de integração por DRE."""</span>
 
     <span class="nd">@extend_schema</span><span class="p">(</span>
+        <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">tags</span><span class="o">=</span><span class="n">_TAG_DRE</span><span class="p">,</span>
         <span class="n">summary</span><span class="o">=</span><span class="s2">"UEs com código de integração por DRE"</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"DEPRECADO — use "</span>
+            <span class="s2">"`GET /api/DREs/</span><span class="si">{codigo_eol_dre}</span><span class="s2">/unidades/consolidadas"</span>
+            <span class="s2">"?retorno=integracao`.</span><span class="se">\n\n</span><span class="s2">"</span>
             <span class="s2">"Retorna lista de unidades educacionais da DRE com seus "</span>
             <span class="s2">"códigos de integração.</span><span class="se">\n\n</span><span class="s2">"</span>
             <span class="s2">"Contrato D11: "</span>
@@ -806,9 +1070,13 @@
 <span class="w">    </span><span class="sd">"""Lista escolas pelos códigos informados no corpo da requisição."""</span>
 
     <span class="nd">@extend_schema</span><span class="p">(</span>
+        <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">tags</span><span class="o">=</span><span class="n">_TAG_ESCOLA</span><span class="p">,</span>
         <span class="n">summary</span><span class="o">=</span><span class="s2">"Escolas por lista de códigos"</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"DEPRECADO — use `GET /api/escolas/unidades"</span>
+            <span class="s2">"?codigos=</span><span class="si">{codigoEol}</span><span class="s2">&amp;apenasParceiras=false`. "</span>
+            <span class="s2">"Repita codigos na query para consultar várias unidades.</span><span class="se">\n\n</span><span class="s2">"</span>
             <span class="s2">"Retorna escolas correspondentes aos códigos EOL informados no "</span>
             <span class="s2">"corpo da requisição."</span>
         <span class="p">),</span>
@@ -848,6 +1116,91 @@
                     <span class="p">]</span>
                 <span class="p">)</span>
         <span class="k">return</span> <span class="n">Response</span><span class="p">([])</span></div>
+
+
+
+<div class="viewcode-block" id="UnidadesPorCodigosView">
+<a class="viewcode-back" href="../../../api.html#apps.institucional.views.UnidadesPorCodigosView">[documentos]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UnidadesPorCodigosView</span><span class="p">(</span><span class="n">InstitucionalAPIView</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Consulta escolas por códigos EOL, com filtro opcional de parceiras."""</span>
+
+    <span class="nd">@extend_schema</span><span class="p">(</span>
+        <span class="n">tags</span><span class="o">=</span><span class="n">_TAG_ESCOLA</span><span class="p">,</span>
+        <span class="n">summary</span><span class="o">=</span><span class="s2">"Unidades por lista de códigos"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Consulta unidades pelos códigos EOL informados na query. "</span>
+            <span class="s2">"Repita codigos para consultar várias unidades. "</span>
+            <span class="s2">"Com apenasParceiras=false ou ausente, retorna os sete campos "</span>
+            <span class="s2">"básicos de escola, DRE e tipo. Com true, retorna somente "</span>
+            <span class="s2">"parceiras, com codigo, nome e email. "</span>
+            <span class="s2">"Consultas sem resultados retornam uma lista vazia."</span>
+        <span class="p">),</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="p">[</span><span class="n">UnidadesQuerySerializer</span><span class="p">],</span>
+        <span class="n">responses</span><span class="o">=</span><span class="p">{</span>
+            <span class="mi">200</span><span class="p">:</span> <span class="n">OpenApiResponse</span><span class="p">(</span>
+                <span class="n">response</span><span class="o">=</span><span class="n">PolymorphicProxySerializer</span><span class="p">(</span>
+                    <span class="n">component_name</span><span class="o">=</span><span class="s2">"UnidadesPorCodigos"</span><span class="p">,</span>
+                    <span class="n">serializers</span><span class="o">=</span><span class="p">[</span>
+                        <span class="n">UnidadeEducacionalSerializer</span><span class="p">,</span>
+                        <span class="n">UnidadeParceiraSerializer</span><span class="p">,</span>
+                    <span class="p">],</span>
+                    <span class="n">resource_type_field_name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                    <span class="n">many</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="p">),</span>
+                <span class="n">description</span><span class="o">=</span><span class="s2">"Lista de escolas ou unidades parceiras."</span><span class="p">,</span>
+                <span class="n">examples</span><span class="o">=</span><span class="p">[</span>
+                    <span class="n">OpenApiExample</span><span class="p">(</span>
+                        <span class="s2">"TodasUnidades"</span><span class="p">,</span>
+                        <span class="n">summary</span><span class="o">=</span><span class="s2">"apenasParceiras = false (padrão)"</span><span class="p">,</span>
+                        <span class="n">value</span><span class="o">=</span><span class="p">{</span>
+                            <span class="s2">"codigoEscola"</span><span class="p">:</span> <span class="s2">"000001"</span><span class="p">,</span>
+                            <span class="s2">"nomeEscola"</span><span class="p">:</span> <span class="s2">"ESCOLA EXEMPLO"</span><span class="p">,</span>
+                            <span class="s2">"codigoDRE"</span><span class="p">:</span> <span class="s2">"100000"</span><span class="p">,</span>
+                            <span class="s2">"nomeDRE"</span><span class="p">:</span> <span class="s2">"DRE EXEMPLO"</span><span class="p">,</span>
+                            <span class="s2">"siglaDRE"</span><span class="p">:</span> <span class="s2">"DRE-EX"</span><span class="p">,</span>
+                            <span class="s2">"tipoEscola"</span><span class="p">:</span> <span class="s2">"ESCOLA MUNICIPAL"</span><span class="p">,</span>
+                            <span class="s2">"siglaTipoEscola"</span><span class="p">:</span> <span class="s2">"EMEF"</span><span class="p">,</span>
+                        <span class="p">},</span>
+                        <span class="n">response_only</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="p">),</span>
+                    <span class="n">OpenApiExample</span><span class="p">(</span>
+                        <span class="s2">"ApenasParceiras"</span><span class="p">,</span>
+                        <span class="n">summary</span><span class="o">=</span><span class="s2">"apenasParceiras = true"</span><span class="p">,</span>
+                        <span class="n">value</span><span class="o">=</span><span class="p">{</span>
+                            <span class="s2">"codigo"</span><span class="p">:</span> <span class="s2">"000002"</span><span class="p">,</span>
+                            <span class="s2">"nome"</span><span class="p">:</span> <span class="s2">"CEI UNIDADE PARCEIRA EXEMPLO"</span><span class="p">,</span>
+                            <span class="s2">"email"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                        <span class="p">},</span>
+                        <span class="n">response_only</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="p">),</span>
+                <span class="p">],</span>
+            <span class="p">),</span>
+            <span class="mi">400</span><span class="p">:</span> <span class="n">OpenApiTypes</span><span class="o">.</span><span class="n">OBJECT</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">Request</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Response</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Retorna unidades nos contratos de escolas ou de parceiras."""</span>
+        <span class="n">dados</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"codigos"</span><span class="p">:</span> <span class="n">request</span><span class="o">.</span><span class="n">query_params</span><span class="o">.</span><span class="n">getlist</span><span class="p">(</span><span class="s2">"codigos"</span><span class="p">)</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="s2">"apenasParceiras"</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">query_params</span><span class="p">:</span>
+            <span class="n">dados</span><span class="p">[</span><span class="s2">"apenasParceiras"</span><span class="p">]</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">query_params</span><span class="p">[</span><span class="s2">"apenasParceiras"</span><span class="p">]</span>
+        <span class="n">parametros</span> <span class="o">=</span> <span class="n">UnidadesQuerySerializer</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">dados</span><span class="p">)</span>
+        <span class="n">parametros</span><span class="o">.</span><span class="n">is_valid</span><span class="p">(</span><span class="n">raise_exception</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">apenas_parceiras</span> <span class="o">=</span> <span class="n">parametros</span><span class="o">.</span><span class="n">validated_data</span><span class="p">[</span><span class="s2">"apenasParceiras"</span><span class="p">]</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">services</span><span class="o">.</span><span class="n">get_unidades_por_codigos</span><span class="p">(</span>
+                <span class="n">parametros</span><span class="o">.</span><span class="n">validated_data</span><span class="p">[</span><span class="s2">"codigos"</span><span class="p">],</span> <span class="n">apenas_parceiras</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="n">httpx</span><span class="o">.</span><span class="n">HTTPStatusError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">_api_error_response</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">httpx</span><span class="o">.</span><span class="n">RequestError</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">_api_unavailable_response</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Response</span><span class="p">([])</span>
+        <span class="k">if</span> <span class="n">apenas_parceiras</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">UnidadeParceiraSerializer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">many</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Response</span><span class="p">([</span><span class="n">_filtrar_toda_unidade</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data</span><span class="p">])</span></div>
 
 
 
@@ -979,9 +1332,13 @@
 <span class="w">    </span><span class="sd">"""Retorna unidades parceiras pelos códigos informados."""</span>
 
     <span class="nd">@extend_schema</span><span class="p">(</span>
+        <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">tags</span><span class="o">=</span><span class="n">_TAG_ESCOLA</span><span class="p">,</span>
         <span class="n">summary</span><span class="o">=</span><span class="s2">"Unidades parceiras"</span><span class="p">,</span>
         <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"DEPRECADO — use `GET /api/escolas/unidades"</span>
+            <span class="s2">"?codigos=</span><span class="si">{codigoEol}</span><span class="s2">&amp;apenasParceiras=true`. "</span>
+            <span class="s2">"Repita codigos na query para consultar várias unidades.</span><span class="se">\n\n</span><span class="s2">"</span>
             <span class="s2">"Retorna a lista de unidades parceiras informadas no corpo da "</span>
             <span class="s2">"requisição."</span>
         <span class="p">),</span>

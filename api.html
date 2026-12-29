@@ -10,7 +10,7 @@
     <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
-    <script src="_static/documentation_options.js?v=2346ddef"></script>
+    <script src="_static/documentation_options.js?v=ba7e5815"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/translations.js?v=71a39b36"></script>
@@ -181,7 +181,14 @@ em páginas técnicas específicas.</p>
 </section>
 <section id="module-apps.institucional.serializers">
 <span id="institucional"></span><h2>Institucional<a class="headerlink" href="#module-apps.institucional.serializers" title="Link para este cabeçalho">¶</a></h2>
-<p>Serializers de saída do domínio institucional.</p>
+<p>Serializers de entrada e saída do domínio institucional.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="apps.institucional.serializers.UnidadesQuerySerializer">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.institucional.serializers.</span></span><span class="sig-name descname"><span class="pre">UnidadesQuerySerializer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/institucional/serializers.html#UnidadesQuerySerializer"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.institucional.serializers.UnidadesQuerySerializer" title="Link para esta definição">¶</a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">Serializer</span></code></p>
+<p>Valida a consulta de unidades por códigos e o filtro de parceiras.</p>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="apps.institucional.serializers.DRESerializer">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.institucional.serializers.</span></span><span class="sig-name descname"><span class="pre">DRESerializer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/institucional/serializers.html#DRESerializer"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.institucional.serializers.DRESerializer" title="Link para esta definição">¶</a></dt>
@@ -416,6 +423,37 @@ em páginas técnicas específicas.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="apps.institucional.services.get_escolas_por_dre_tipo">
+<span class="sig-prename descclassname"><span class="pre">apps.institucional.services.</span></span><span class="sig-name descname"><span class="pre">get_escolas_por_dre_tipo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">codigo_dre</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tipo_escola</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/institucional/services.html#get_escolas_por_dre_tipo"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.institucional.services.get_escolas_por_dre_tipo" title="Link para esta definição">¶</a></dt>
+<dd><p>Lista escolas de uma Diretoria Regional de Educação por tipo e formato.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>codigo_dre</strong> – Código da Diretoria Regional de Educação.</p></li>
+<li><p><strong>tipo_escola</strong> – Tipo de escola usado no filtro.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Escolas vinculadas à Diretoria Regional de Educação, ao tipo
+informado e no formato solicitado.</p>
+</dd>
+<dt class="field-odd">Levanta<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>httpx.HTTPStatusError</strong> – Quando o serviço externo retorna status
+    HTTP de erro.</p>
+</dd>
+<dt class="field-even">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>codigo_dre</strong> (<em>str</em>)</p></li>
+<li><p><strong>tipo_escola</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Any</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="apps.institucional.services.get_escolas_por_dre_e_tipo">
 <span class="sig-prename descclassname"><span class="pre">apps.institucional.services.</span></span><span class="sig-name descname"><span class="pre">get_escolas_por_dre_e_tipo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">codigo_dre</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tipo_escola</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/institucional/services.html#get_escolas_por_dre_e_tipo"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.institucional.services.get_escolas_por_dre_e_tipo" title="Link para esta definição">¶</a></dt>
 <dd><p>Lista escolas de uma Diretoria Regional de Educação por tipo.</p>
@@ -487,6 +525,36 @@ informado.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="apps.institucional.services.get_unidades_por_dre_consolidadas">
+<span class="sig-prename descclassname"><span class="pre">apps.institucional.services.</span></span><span class="sig-name descname"><span class="pre">get_unidades_por_dre_consolidadas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">codigo_dre</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">retorno</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'completo'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/institucional/services.html#get_unidades_por_dre_consolidadas"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.institucional.services.get_unidades_por_dre_consolidadas" title="Link para esta definição">¶</a></dt>
+<dd><p>Lista unidades de uma DRE no formato solicitado.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>codigo_dre</strong> – Código EOL da Diretoria Regional de Educação.</p></li>
+<li><p><strong>retorno</strong> – Formato da resposta: completo, codigos ou integracao.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Unidades no formato solicitado ou None quando não há conteúdo.</p>
+</dd>
+<dt class="field-odd">Levanta<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>httpx.HTTPStatusError</strong> – Quando o serviço externo retorna status
+    HTTP de erro.</p>
+</dd>
+<dt class="field-even">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>codigo_dre</strong> (<em>str</em>)</p></li>
+<li><p><strong>retorno</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Any</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="apps.institucional.services.get_unidades_codigo_integracao_por_dre">
 <span class="sig-prename descclassname"><span class="pre">apps.institucional.services.</span></span><span class="sig-name descname"><span class="pre">get_unidades_codigo_integracao_por_dre</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">codigo_dre</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/institucional/services.html#get_unidades_codigo_integracao_por_dre"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.institucional.services.get_unidades_codigo_integracao_por_dre" title="Link para esta definição">¶</a></dt>
 <dd><p>Lista códigos de integração das UEs de uma DRE.</p>
@@ -551,6 +619,36 @@ informado.</p>
 </dd>
 <dt class="field-even">Parâmetros<span class="colon">:</span></dt>
 <dd class="field-even"><p><strong>codigos</strong> (<em>list</em><em>[</em><em>str</em><em>]</em>)</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Any</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="apps.institucional.services.get_unidades_por_codigos">
+<span class="sig-prename descclassname"><span class="pre">apps.institucional.services.</span></span><span class="sig-name descname"><span class="pre">get_unidades_por_codigos</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">codigos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">apenas_parceiras</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/institucional/services.html#get_unidades_por_codigos"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.institucional.services.get_unidades_por_codigos" title="Link para esta definição">¶</a></dt>
+<dd><p>Consulta unidades por códigos EOL, com filtro opcional de parceiras.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>codigos</strong> – Códigos EOL das unidades a consultar.</p></li>
+<li><p><strong>apenas_parceiras</strong> – Indica se devem retornar somente parceiras.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Unidades encontradas ou None quando não há conteúdo.</p>
+</dd>
+<dt class="field-odd">Levanta<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>httpx.HTTPStatusError</strong> – Quando o serviço externo retorna status HTTP
+    de erro.</p>
+</dd>
+<dt class="field-even">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>codigos</strong> (<em>list</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>apenas_parceiras</strong> (<em>bool</em>)</p></li>
+</ul>
 </dd>
 <dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
 <dd class="field-odd"><p><em>Any</em></p>
@@ -864,6 +962,13 @@ os itens em uma lista única antes de responder.</p>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="apps.institucional.views.UnidadesPorDreConsolidadaView">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.institucional.views.</span></span><span class="sig-name descname"><span class="pre">UnidadesPorDreConsolidadaView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/institucional/views.html#UnidadesPorDreConsolidadaView"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.institucional.views.UnidadesPorDreConsolidadaView" title="Link para esta definição">¶</a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">InstitucionalAPIView</span></code></p>
+<p>Lista unidades de uma DRE em três formatos de resposta.</p>
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="apps.institucional.views.EscolasPorDREView">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.institucional.views.</span></span><span class="sig-name descname"><span class="pre">EscolasPorDREView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/institucional/views.html#EscolasPorDREView"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.institucional.views.EscolasPorDREView" title="Link para esta definição">¶</a></dt>
 <dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">InstitucionalAPIView</span></code></p>
@@ -882,6 +987,13 @@ os itens em uma lista única antes de responder.</p>
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.institucional.views.</span></span><span class="sig-name descname"><span class="pre">EscolasPorDREeTipoView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/institucional/views.html#EscolasPorDREeTipoView"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.institucional.views.EscolasPorDREeTipoView" title="Link para esta definição">¶</a></dt>
 <dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">InstitucionalAPIView</span></code></p>
 <p>Lista escolas de uma DRE por tipo.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="apps.institucional.views.EscolasPorDREeTipoeSigpaeView">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.institucional.views.</span></span><span class="sig-name descname"><span class="pre">EscolasPorDREeTipoeSigpaeView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/institucional/views.html#EscolasPorDREeTipoeSigpaeView"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.institucional.views.EscolasPorDREeTipoeSigpaeView" title="Link para esta definição">¶</a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">InstitucionalAPIView</span></code></p>
+<p>Lista escolas de uma DRE de acordo com filtros.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -917,6 +1029,13 @@ os itens em uma lista única antes de responder.</p>
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.institucional.views.</span></span><span class="sig-name descname"><span class="pre">EscolasListPostView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/institucional/views.html#EscolasListPostView"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.institucional.views.EscolasListPostView" title="Link para esta definição">¶</a></dt>
 <dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">InstitucionalAPIView</span></code></p>
 <p>Lista escolas pelos códigos informados no corpo da requisição.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="apps.institucional.views.UnidadesPorCodigosView">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.institucional.views.</span></span><span class="sig-name descname"><span class="pre">UnidadesPorCodigosView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/institucional/views.html#UnidadesPorCodigosView"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.institucional.views.UnidadesPorCodigosView" title="Link para esta definição">¶</a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">InstitucionalAPIView</span></code></p>
+<p>Consulta escolas por códigos EOL, com filtro opcional de parceiras.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -2890,6 +3009,44 @@ turma/componente existente.</p>
 </dl>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="apps.pedagogico.services.get_componentes_consolidados">
+<span class="sig-prename descclassname"><span class="pre">apps.pedagogico.services.</span></span><span class="sig-name descname"><span class="pre">get_componentes_consolidados</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ue_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modalidade</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ano_letivo</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anos_escolares</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">somente_programa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/pedagogico/services.html#get_componentes_consolidados"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.pedagogico.services.get_componentes_consolidados" title="Link para esta definição">¶</a></dt>
+<dd><p>Consulta componentes curriculares conforme os filtros informados.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ue_id</strong> – Código da unidade educacional.</p></li>
+<li><p><strong>modalidade</strong> – Modalidade de ensino.</p></li>
+<li><p><strong>ano_letivo</strong> – Ano letivo.</p></li>
+<li><p><strong>anos_escolares</strong> – Anos escolares utilizados na consulta.</p></li>
+<li><p><strong>somente_programa</strong> – Indica a consulta de turmas programa.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Lista de componentes curriculares encontrados.</p>
+</dd>
+<dt class="field-odd">Levanta<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>httpx.HTTPError</strong> – Se a chamada ao serviço pedagógico falhar.</p></li>
+<li><p><strong>ValueError</strong> – Se a resposta não for JSON válido.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ue_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>modalidade</strong> (<em>int</em>)</p></li>
+<li><p><strong>ano_letivo</strong> (<em>int</em>)</p></li>
+<li><p><strong>anos_escolares</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>somente_programa</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Any</em></p>
+</dd>
+</dl>
+</dd></dl>
+
 <p id="module-apps.pedagogico.views">Views do domínio pedagógico.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="apps.pedagogico.views.TurmasRegularesViewSet">
@@ -3071,6 +3228,13 @@ turma/componente existente.</p>
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.pedagogico.views.</span></span><span class="sig-name descname"><span class="pre">AgrupamentosTerritorioViewSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/pedagogico/views.html#AgrupamentosTerritorioViewSet"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.pedagogico.views.AgrupamentosTerritorioViewSet" title="Link para esta definição">¶</a></dt>
 <dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">PedagogicoAPIView</span></code></p>
 <p>Lista agrupamentos de Território do Saber por IDs.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="apps.pedagogico.views.ComponentesConsolidadosViewSet">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.pedagogico.views.</span></span><span class="sig-name descname"><span class="pre">ComponentesConsolidadosViewSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/pedagogico/views.html#ComponentesConsolidadosViewSet"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.pedagogico.views.ComponentesConsolidadosViewSet" title="Link para esta definição">¶</a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">PedagogicoAPIView</span></code></p>
+<p>Lista componentes curriculares por modalidade ou turmas programa.</p>
 </dd></dl>
 
 </section>
@@ -3460,6 +3624,13 @@ turma/componente existente.</p>
 <span class="sig-name descname"><span class="pre">campos_simples</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('ue_id',</span> <span class="pre">'nome')</span></em><a class="headerlink" href="#apps.professores.serializers.ProfessorAutocompleteQuerySerializer.campos_simples" title="Link para esta definição">¶</a></dt>
 <dd></dd></dl>
 
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="apps.professores.serializers.BuscaProfessorPorRfQuerySerializer">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.professores.serializers.</span></span><span class="sig-name descname"><span class="pre">BuscaProfessorPorRfQuerySerializer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/professores/serializers.html#BuscaProfessorPorRfQuerySerializer"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.professores.serializers.BuscaProfessorPorRfQuerySerializer" title="Link para esta definição">¶</a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">Serializer</span></code></p>
+<p>Valida filtros do contrato unificado de busca por RF.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -3902,6 +4073,13 @@ turma/componente existente.</p>
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.professores.serializers.</span></span><span class="sig-name descname"><span class="pre">CargoSerializer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/professores/serializers.html#CargoSerializer"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.professores.serializers.CargoSerializer" title="Link para esta definição">¶</a></dt>
 <dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">Serializer</span></code></p>
 <p>Serializa cargo no contrato legado.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="apps.professores.serializers.TipoConcursoSerializer">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.professores.serializers.</span></span><span class="sig-name descname"><span class="pre">TipoConcursoSerializer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/professores/serializers.html#TipoConcursoSerializer"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.professores.serializers.TipoConcursoSerializer" title="Link para esta definição">¶</a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">Serializer</span></code></p>
+<p>Serializa um tipo de concurso no contrato legado.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -4374,6 +4552,20 @@ turma/componente existente.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Retorna<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Lista de cargos ou ausência de dados.</p>
+</dd>
+<dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Any</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="apps.professores.services.get_tipos_concurso">
+<span class="sig-prename descclassname"><span class="pre">apps.professores.services.</span></span><span class="sig-name descname"><span class="pre">get_tipos_concurso</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/professores/services.html#get_tipos_concurso"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.professores.services.get_tipos_concurso" title="Link para esta definição">¶</a></dt>
+<dd><p>Consulta os tipos de concurso no MS-Professores.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Retorna<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Lista de tipos de concurso ou ausência de conteúdo.</p>
 </dd>
 <dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>Any</em></p>
@@ -5118,6 +5310,34 @@ viria da identidade enquanto a integração não existe.</p></li>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="apps.professores.services.buscar_professor_por_rf">
+<span class="sig-prename descclassname"><span class="pre">apps.professores.services.</span></span><span class="sig-name descname"><span class="pre">buscar_professor_por_rf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">codigo_rf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ano_letivo</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/professores/services.html#buscar_professor_por_rf"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.professores.services.buscar_professor_por_rf" title="Link para esta definição">¶</a></dt>
+<dd><p>Encaminha a busca para o contrato unificado do MS Professores.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>codigo_rf</strong> – RF do servidor ou CPF do professor externo.</p></li>
+<li><p><strong>ano_letivo</strong> – Ano letivo de referência.</p></li>
+<li><p><strong>params</strong> – Localização, outros cargos e tipo opcional da consulta.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>Resumo do professor ou ausência de conteúdo.</p>
+</dd>
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>codigo_rf</strong> (<em>str</em>)</p></li>
+<li><p><strong>ano_letivo</strong> (<em>int</em>)</p></li>
+<li><p><strong>params</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Any</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="apps.professores.services.get_professor_por_rf_dre_ue">
 <span class="sig-prename descclassname"><span class="pre">apps.professores.services.</span></span><span class="sig-name descname"><span class="pre">get_professor_por_rf_dre_ue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">codigo_rf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ano_letivo</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/professores/services.html#get_professor_por_rf_dre_ue"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.professores.services.get_professor_por_rf_dre_ue" title="Link para esta definição">¶</a></dt>
 <dd><p>Retorna professor por RF, DRE e UE no ano letivo.</p>
@@ -5856,6 +6076,13 @@ Retorna lista vazia se não houver administradores ou em caso de erro.</p>
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.professores.views.</span></span><span class="sig-name descname"><span class="pre">ValidadeProfessorView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/professores/views.html#ValidadeProfessorView"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.professores.views.ValidadeProfessorView" title="Link para esta definição">¶</a></dt>
 <dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">ProfessoresAPIView</span></code></p>
 <p>Retorna indicação de validade do professor.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="apps.professores.views.BuscaProfessorPorRfView">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">apps.professores.views.</span></span><span class="sig-name descname"><span class="pre">BuscaProfessorPorRfView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/apps/professores/views.html#BuscaProfessorPorRfView"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#apps.professores.views.BuscaProfessorPorRfView" title="Link para esta definição">¶</a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">ProfessoresAPIView</span></code></p>
+<p>Consulta professor por RF e ano com filtros opcionais.</p>
 </dd></dl>
 
 <dl class="py class">

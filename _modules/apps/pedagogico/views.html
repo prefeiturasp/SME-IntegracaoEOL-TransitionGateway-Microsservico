@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="../../../_static/alabaster.css?v=27fed22d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-    <script src="../../../_static/documentation_options.js?v=2346ddef"></script>
+    <script src="../../../_static/documentation_options.js?v=ba7e5815"></script>
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/translations.js?v=71a39b36"></script>
@@ -43,6 +43,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.http</span><span class="w"> </span><span class="kn">import</span> <span class="n">HttpResponse</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">drf_spectacular.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenApiTypes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">drf_spectacular.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenApiParameter</span><span class="p">,</span> <span class="n">extend_schema</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework</span><span class="w"> </span><span class="kn">import</span> <span class="n">serializers</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotFound</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.request</span><span class="w"> </span><span class="kn">import</span> <span class="n">Request</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.response</span><span class="w"> </span><span class="kn">import</span> <span class="n">Response</span>
@@ -1315,10 +1316,10 @@
     <span class="nd">@extend_schema</span><span class="p">(</span>
         <span class="n">tags</span><span class="o">=</span><span class="n">_TAG</span><span class="p">,</span>
         <span class="n">summary</span><span class="o">=</span><span class="s2">"Componentes de turmas programa por UE e modalidade"</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
-            <span class="s2">"Retorna componentes de turmas programa (projetos especiais) "</span>
-            <span class="s2">"para UE + modalidade + ano letivo.</span><span class="se">\n\n</span><span class="s2">"</span>
-            <span class="s2">"**Modalidades:** 1=EI, 3=EJA, 4=CIEJA, 5=EF, 6=EM.</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span><span class="s2">"DEPRECIADO — use "</span>
+            <span class="s2">"GET /api/v1/componentes-curriculares/ues/</span><span class="si">{ue_id}</span><span class="s2">/modalidades/"</span>
+            <span class="s2">"</span><span class="si">{modalidade}</span><span class="s2">/anos/</span><span class="si">{ano_letivo}</span><span class="s2">/consolidado"</span>
         <span class="p">),</span>
         <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
             <span class="n">OpenApiParameter</span><span class="p">(</span>
@@ -1957,10 +1958,10 @@
     <span class="nd">@extend_schema</span><span class="p">(</span>
         <span class="n">tags</span><span class="o">=</span><span class="n">_TAG</span><span class="p">,</span>
         <span class="n">summary</span><span class="o">=</span><span class="s2">"Componentes por UE, modalidade, ano e anos escolares"</span><span class="p">,</span>
-        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
-            <span class="s2">"Retorna componentes da grade de oferta filtrados pelos "</span>
-            <span class="s2">"anos escolares informados via query param `anosEscolares`.</span><span class="se">\n\n</span><span class="s2">"</span>
-            <span class="s2">"**Modalidades:** 1=EI, 3=EJA, 4=CIEJA, 5=EF, 6=EM.</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="n">deprecated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span><span class="s2">"DEPRECIADO — use "</span>
+            <span class="s2">"GET /api/v1/componentes-curriculares/ues/</span><span class="si">{ue_id}</span><span class="s2">/modalidades/"</span>
+            <span class="s2">"</span><span class="si">{modalidade}</span><span class="s2">/anos/</span><span class="si">{ano_letivo}</span><span class="s2">/consolidado"</span>
         <span class="p">),</span>
         <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
             <span class="n">OpenApiParameter</span><span class="p">(</span>
@@ -2209,6 +2210,105 @@
             <span class="n">ids</span><span class="o">=</span><span class="n">serializer</span><span class="o">.</span><span class="n">validated_data</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">ComponenteCurricularSerializer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">many</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ComponentesConsolidadosViewSet">
+<a class="viewcode-back" href="../../../api.html#apps.pedagogico.views.ComponentesConsolidadosViewSet">[documentos]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ComponentesConsolidadosViewSet</span><span class="p">(</span><span class="n">PedagogicoAPIView</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Lista componentes curriculares por modalidade ou turmas programa."""</span>
+
+    <span class="nd">@extend_schema</span><span class="p">(</span>
+        <span class="n">tags</span><span class="o">=</span><span class="n">_TAG</span><span class="p">,</span>
+        <span class="n">summary</span><span class="o">=</span><span class="s2">"Componentes curriculares consolidados por UE e modalidade"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Retorna componentes da grade de oferta ou de turmas programa, "</span>
+            <span class="s2">"conforme os filtros `anosEscolares` e `somentePrograma`.</span><span class="se">\n\n</span><span class="s2">"</span>
+            <span class="s2">"**Modalidades:** 1=EI, 3=EJA, 4=CIEJA, 5=EF, 6=EM.</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="p">),</span>
+        <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
+            <span class="n">OpenApiParameter</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="s2">"modalidade"</span><span class="p">,</span>
+                <span class="nb">type</span><span class="o">=</span><span class="n">OpenApiTypes</span><span class="o">.</span><span class="n">INT</span><span class="p">,</span>
+                <span class="n">location</span><span class="o">=</span><span class="n">OpenApiParameter</span><span class="o">.</span><span class="n">PATH</span><span class="p">,</span>
+                <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">enum</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span>
+                <span class="n">description</span><span class="o">=</span><span class="s2">"Modalidades permitidas."</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">OpenApiParameter</span><span class="p">(</span>
+                <span class="s2">"anosEscolares"</span><span class="p">,</span>
+                <span class="n">OpenApiTypes</span><span class="o">.</span><span class="n">STR</span><span class="p">,</span>
+                <span class="n">OpenApiParameter</span><span class="o">.</span><span class="n">QUERY</span><span class="p">,</span>
+                <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">many</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">description</span><span class="o">=</span><span class="s2">"Anos escolares da grade de oferta."</span><span class="p">,</span>
+            <span class="p">),</span>
+            <span class="n">OpenApiParameter</span><span class="p">(</span>
+                <span class="s2">"somentePrograma"</span><span class="p">,</span>
+                <span class="n">OpenApiTypes</span><span class="o">.</span><span class="n">BOOL</span><span class="p">,</span>
+                <span class="n">OpenApiParameter</span><span class="o">.</span><span class="n">QUERY</span><span class="p">,</span>
+                <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">description</span><span class="o">=</span><span class="s2">"Consulta componentes de turmas programa."</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">],</span>
+        <span class="n">responses</span><span class="o">=</span><span class="p">{</span><span class="mi">200</span><span class="p">:</span> <span class="n">ComponenteCurricularSerializer</span><span class="p">(</span><span class="n">many</span><span class="o">=</span><span class="kc">True</span><span class="p">)},</span>
+    <span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">request</span><span class="p">:</span> <span class="n">Request</span><span class="p">,</span>
+        <span class="n">ue_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">modalidade</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">ano_letivo</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Response</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Retorna componentes curriculares conforme os filtros informados.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            request: Requisição HTTP com os filtros opcionais.</span>
+<span class="sd">            ue_id: Código da unidade educacional.</span>
+<span class="sd">            modalidade: Modalidade de ensino.</span>
+<span class="sd">            ano_letivo: Ano letivo.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Resposta HTTP com os componentes curriculares encontrados.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            serializers.ValidationError: Se os filtros forem inválidos.</span>
+<span class="sd">            httpx.HTTPError: Se a chamada ao serviço pedagógico falhar.</span>
+<span class="sd">            ValueError: Se a resposta do serviço não for JSON válido.</span>
+<span class="sd">        """</span>
+        <span class="n">anos</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">query_params</span><span class="o">.</span><span class="n">getlist</span><span class="p">(</span>
+            <span class="s2">"anosEscolares"</span>
+        <span class="p">)</span> <span class="ow">or</span> <span class="n">request</span><span class="o">.</span><span class="n">query_params</span><span class="o">.</span><span class="n">getlist</span><span class="p">(</span><span class="s2">"anos_escolares"</span><span class="p">)</span>
+
+        <span class="n">anos_escolares</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ListField</span><span class="p">(</span>
+            <span class="n">child</span><span class="o">=</span><span class="n">serializers</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">allow_blank</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">run_validation</span><span class="p">(</span><span class="n">anos</span><span class="p">)</span>
+
+        <span class="n">programa</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">query_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+            <span class="s2">"somentePrograma"</span><span class="p">,</span>
+            <span class="n">request</span><span class="o">.</span><span class="n">query_params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"somente_programa"</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+        <span class="p">)</span>
+
+        <span class="n">somente_programa</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">BooleanField</span><span class="p">()</span><span class="o">.</span><span class="n">run_validation</span><span class="p">(</span>
+            <span class="n">programa</span>
+        <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">somente_programa</span> <span class="ow">and</span> <span class="n">anos_escolares</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">(</span>
+                <span class="p">{</span><span class="s2">"anosEscolares"</span><span class="p">:</span> <span class="s2">"Não aplicável a turmas programa."</span><span class="p">}</span>
+            <span class="p">)</span>
+
+        <span class="n">dados</span> <span class="o">=</span> <span class="n">services</span><span class="o">.</span><span class="n">get_componentes_consolidados</span><span class="p">(</span>
+            <span class="n">ue_id</span><span class="o">=</span><span class="n">ue_id</span><span class="p">,</span>
+            <span class="n">modalidade</span><span class="o">=</span><span class="n">modalidade</span><span class="p">,</span>
+            <span class="n">ano_letivo</span><span class="o">=</span><span class="n">ano_letivo</span><span class="p">,</span>
+            <span class="n">anos_escolares</span><span class="o">=</span><span class="n">anos_escolares</span><span class="p">,</span>
+            <span class="n">somente_programa</span><span class="o">=</span><span class="n">somente_programa</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Response</span><span class="p">(</span>
+            <span class="n">ComponenteCurricularSerializer</span><span class="p">(</span><span class="n">dados</span><span class="p">,</span> <span class="n">many</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">data</span>
+        <span class="p">)</span></div>
 
 </pre></div>
 

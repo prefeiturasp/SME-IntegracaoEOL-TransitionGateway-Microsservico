@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="../../../_static/alabaster.css?v=27fed22d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-    <script src="../../../_static/documentation_options.js?v=2346ddef"></script>
+    <script src="../../../_static/documentation_options.js?v=ba7e5815"></script>
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/translations.js?v=71a39b36"></script>
@@ -33,9 +33,29 @@
           <div class="body" role="main">
             
   <h1>Código-fonte para apps.institucional.serializers</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""Serializers de saída do domínio institucional."""</span>
+<span></span><span class="sd">"""Serializers de entrada e saída do domínio institucional."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework</span><span class="w"> </span><span class="kn">import</span> <span class="n">serializers</span>
+
+
+<div class="viewcode-block" id="UnidadesQuerySerializer">
+<a class="viewcode-back" href="../../../api.html#apps.institucional.serializers.UnidadesQuerySerializer">[documentos]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UnidadesQuerySerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">Serializer</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Valida a consulta de unidades por códigos e o filtro de parceiras."""</span>
+
+    <span class="n">codigos</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ListField</span><span class="p">(</span>
+        <span class="n">child</span><span class="o">=</span><span class="n">serializers</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">allow_blank</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">allow_empty</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="p">(</span><span class="s2">"Códigos EOL das unidades."</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">apenasParceiras</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">BooleanField</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">help_text</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"Quando true, retorna somente unidades parceiras. Quando false "</span>
+            <span class="s2">"ou ausente, inclui parceiras e não parceiras."</span>
+        <span class="p">),</span>
+    <span class="p">)</span></div>
+
 
 
 <div class="viewcode-block" id="DRESerializer">

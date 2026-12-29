@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="../../../_static/alabaster.css?v=27fed22d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
-    <script src="../../../_static/documentation_options.js?v=2346ddef"></script>
+    <script src="../../../_static/documentation_options.js?v=ba7e5815"></script>
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/translations.js?v=71a39b36"></script>
@@ -173,6 +173,35 @@
 
 
 
+<div class="viewcode-block" id="get_escolas_por_dre_tipo">
+<a class="viewcode-back" href="../../../api.html#apps.institucional.services.get_escolas_por_dre_tipo">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_escolas_por_dre_tipo</span><span class="p">(</span>
+    <span class="n">codigo_dre</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tipo_escola</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Lista escolas de uma Diretoria Regional de Educação por tipo e formato.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        codigo_dre: Código da Diretoria Regional de Educação.</span>
+<span class="sd">        tipo_escola: Tipo de escola usado no filtro.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Escolas vinculadas à Diretoria Regional de Educação, ao tipo</span>
+<span class="sd">        informado e no formato solicitado.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        httpx.HTTPStatusError: Quando o serviço externo retorna status</span>
+<span class="sd">            HTTP de erro.</span>
+<span class="sd">    """</span>
+    <span class="n">parametros</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"tipo_escola_id"</span><span class="p">:</span> <span class="n">tipo_escola</span><span class="p">}</span> <span class="k">if</span> <span class="n">tipo_escola</span> <span class="k">else</span> <span class="p">{}</span>
+    <span class="n">resp</span> <span class="o">=</span> <span class="n">_client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_BASE</span><span class="si">}</span><span class="s2">/dres/</span><span class="si">{</span><span class="n">codigo_dre</span><span class="si">}</span><span class="s2">/escolas/"</span><span class="p">,</span>
+        <span class="n">params</span><span class="o">=</span><span class="n">parametros</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">resp</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">_client</span><span class="o">.</span><span class="n">json_or_none</span><span class="p">(</span><span class="n">resp</span><span class="p">)</span></div>
+
+
+
 <div class="viewcode-block" id="get_escolas_por_dre_e_tipo">
 <a class="viewcode-back" href="../../../api.html#apps.institucional.services.get_escolas_por_dre_e_tipo">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_escolas_por_dre_e_tipo</span><span class="p">(</span><span class="n">codigo_dre</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tipo_escola</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
@@ -227,6 +256,33 @@
     <span class="n">resp</span> <span class="o">=</span> <span class="n">_client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_BASE</span><span class="si">}</span><span class="s2">/dres/</span><span class="si">{</span><span class="n">codigo_dre</span><span class="si">}</span><span class="s2">/unidades/"</span><span class="p">)</span>
     <span class="n">resp</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">resp</span><span class="o">.</span><span class="n">json</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="get_unidades_por_dre_consolidadas">
+<a class="viewcode-back" href="../../../api.html#apps.institucional.services.get_unidades_por_dre_consolidadas">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_unidades_por_dre_consolidadas</span><span class="p">(</span>
+    <span class="n">codigo_dre</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">retorno</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"completo"</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Lista unidades de uma DRE no formato solicitado.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        codigo_dre: Código EOL da Diretoria Regional de Educação.</span>
+<span class="sd">        retorno: Formato da resposta: completo, codigos ou integracao.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Unidades no formato solicitado ou None quando não há conteúdo.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        httpx.HTTPStatusError: Quando o serviço externo retorna status</span>
+<span class="sd">            HTTP de erro.</span>
+<span class="sd">    """</span>
+    <span class="n">resp</span> <span class="o">=</span> <span class="n">_client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_BASE</span><span class="si">}</span><span class="s2">/dres/</span><span class="si">{</span><span class="n">codigo_dre</span><span class="si">}</span><span class="s2">/unidades/consolidadas/"</span><span class="p">,</span>
+        <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"retorno"</span><span class="p">:</span> <span class="n">retorno</span><span class="p">},</span>
+    <span class="p">)</span>
+    <span class="n">resp</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">_client</span><span class="o">.</span><span class="n">json_or_none</span><span class="p">(</span><span class="n">resp</span><span class="p">)</span></div>
 
 
 
@@ -290,6 +346,36 @@
 <span class="sd">            de erro.</span>
 <span class="sd">    """</span>
     <span class="n">resp</span> <span class="o">=</span> <span class="n">_client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_BASE</span><span class="si">}</span><span class="s2">/escolas/"</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="n">codigos</span><span class="p">)</span>
+    <span class="n">resp</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">_client</span><span class="o">.</span><span class="n">json_or_none</span><span class="p">(</span><span class="n">resp</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="get_unidades_por_codigos">
+<a class="viewcode-back" href="../../../api.html#apps.institucional.services.get_unidades_por_codigos">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_unidades_por_codigos</span><span class="p">(</span>
+    <span class="n">codigos</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">apenas_parceiras</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Consulta unidades por códigos EOL, com filtro opcional de parceiras.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        codigos: Códigos EOL das unidades a consultar.</span>
+<span class="sd">        apenas_parceiras: Indica se devem retornar somente parceiras.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Unidades encontradas ou None quando não há conteúdo.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        httpx.HTTPStatusError: Quando o serviço externo retorna status HTTP</span>
+<span class="sd">            de erro.</span>
+<span class="sd">    """</span>
+    <span class="n">resp</span> <span class="o">=</span> <span class="n">_client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_BASE</span><span class="si">}</span><span class="s2">/escolas/unidades/"</span><span class="p">,</span>
+        <span class="n">params</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"codigos"</span><span class="p">:</span> <span class="n">codigos</span><span class="p">,</span>
+            <span class="s2">"apenasParceiras"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">apenas_parceiras</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
     <span class="n">resp</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">_client</span><span class="o">.</span><span class="n">json_or_none</span><span class="p">(</span><span class="n">resp</span><span class="p">)</span></div>
 
