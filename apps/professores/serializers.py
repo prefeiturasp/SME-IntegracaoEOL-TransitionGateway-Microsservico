@@ -327,6 +327,23 @@ class ProfessorAutocompleteQuerySerializer(QueryParamsSerializer):
     campos_simples = ("ue_id", "nome")
 
 
+class BuscaProfessorPorRfQuerySerializer(serializers.Serializer):
+    """Valida filtros do contrato unificado de busca por RF."""
+
+    dre_id = serializers.CharField(required=False, max_length=20)
+    ue_id = serializers.CharField(required=False, max_length=20)
+    buscar_outros_cargos = serializers.BooleanField(default=False)
+    tipo_busca = serializers.ChoiceField(
+        choices=("rf", "rf_dre_ue"),
+        required=False,
+        help_text=(
+            "rf reproduz BuscarPorRf; rf_dre_ue reproduz BuscarPorRfDreUe, "
+            "inclusive sem filtros. Se omitido, DRE/UE selecionam rf_dre_ue; "
+            "sem localização, usa rf."
+        ),
+    )
+
+
 class ProfessorBuscarPorRfQuerySerializer(serializers.Serializer):
     """Normaliza filtros da busca de professor por RF."""
 
@@ -1021,6 +1038,15 @@ class CargoSerializer(serializers.Serializer):
 
     codigoCargo = serializers.IntegerField(source="codigo_cargo")
     nomeCargo = serializers.CharField(source="nome_cargo")
+
+
+class TipoConcursoSerializer(serializers.Serializer):
+    """Serializa um tipo de concurso no contrato legado."""
+
+    codigo = serializers.CharField()
+    descricao = serializers.CharField(allow_blank=True)
+    numeroProcesso = serializers.CharField(source="numero_processo")
+    cargos = serializers.ListField(child=serializers.IntegerField())
 
 
 class CargoFuncionarioConectaSerializer(serializers.Serializer):

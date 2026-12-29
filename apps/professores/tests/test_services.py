@@ -4450,6 +4450,23 @@ class GetFuncionariosNovosContratosTest(SimpleTestCase):
         mock_client.json_or_none.assert_called_once_with(mock_response)
         self.assertEqual(result, [{"codigo_cargo": 3360}])
 
+    def test_tipos_concurso_chama_path_correto(self) -> None:
+        """Consulta a rota de tipos de concurso."""
+        dados = [{"numero_processo": "123", "cargos": []}]
+        with (
+            patch.object(services._client, "get") as mock_get,
+            patch.object(
+                services._client, "json_or_none", return_value=dados
+            ) as mock_json,
+        ):
+            resultado = services.get_tipos_concurso()
+
+        mock_get.assert_called_once_with(
+            "/api/v1/professores/cargos/concurso/tipos/"
+        )
+        mock_json.assert_called_once_with(mock_get.return_value)
+        self.assertEqual(resultado, dados)
+
     @patch("apps.professores.services._client")
     def test_funcionarios_conecta_formacao_chama_path_correto(
         self, mock_client: MagicMock
