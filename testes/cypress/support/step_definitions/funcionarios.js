@@ -400,3 +400,144 @@ And(
   "o retorno deve conter lista de planejamento de disciplinas da turma",
   listaCheck,
 );
+
+And("o retorno deve informar que o campo não pode estar em branco", () => {
+  cy.get("@response").then((response) => {
+    expect(response.body).to.deep.equal({
+      0: ["Este campo pode não estar em branco."],
+    });
+  });
+});
+
+// POST /api/funcionarios/BuscarPorListaLogin
+When(
+  "realizo envio de busca de funcionários por lista de login com RF válido",
+  () => {
+    cy.postFuncionariosBuscarPorListaLogin([
+      `${Cypress.env("REGISTRO_FUNCIONAL")}`,
+    ]).as("response");
+  },
+);
+
+When(
+  "realizo envio de busca de funcionários por lista de login com RF inexistente",
+  () => {
+    cy.postFuncionariosBuscarPorListaLogin([
+      `${Cypress.env("REGISTRO_FUNCIONAL_INEXISTENTE")}`,
+    ]).as("response");
+  },
+);
+
+When(
+  "realizo envio de busca de funcionários por lista de login sem informar o RF",
+  () => {
+    cy.postFuncionariosBuscarPorListaLogin([]).as("response");
+  },
+);
+
+When(
+  "realizo envio de busca de funcionários por lista de login com RF vazio",
+  () => {
+    cy.postFuncionariosBuscarPorListaLogin([""]).as("response");
+  },
+);
+
+And("o retorno deve conter lista de funcionários por login", listaCheck);
+
+// POST /api/funcionarios/BuscarTurmasElegiveis
+When(
+  "realizo envio de busca de turmas elegíveis com RF, código da turma e componente curricular válidos",
+  () => {
+    cy.postFuncionariosBuscarTurmasElegiveis({
+      CodigoRf: `${Cypress.env("REGISTRO_FUNCIONAL")}`,
+      CodigoTurma: Number(Cypress.env("TURMA_CODIGO_DISCIPLINA")),
+      ComponenteCurricular: Number(Cypress.env("COMPONENTE_CURRICULAR_ID")),
+    }).as("response");
+  },
+);
+
+When(
+  "realizo envio de busca de turmas elegíveis com RF, código da turma e componente curricular inexistentes",
+  () => {
+    cy.postFuncionariosBuscarTurmasElegiveis({
+      CodigoRf: `${Cypress.env("REGISTRO_FUNCIONAL_INEXISTENTE")}`,
+      CodigoTurma: Number(Cypress.env("TURMA_CODIGO_INEXISTENTE")),
+      ComponenteCurricular: Number(
+        Cypress.env("COMPONENTE_CURRICULAR_INEXISTENTE"),
+      ),
+    }).as("response");
+  },
+);
+
+And("o retorno deve conter dados de turmas elegíveis", dadosCheck);
+
+// POST /api/funcionarios/admins/sme
+When(
+  "realizo envio de busca de administradores SME com id do perfil válido",
+  () => {
+    cy.postFuncionariosAdminsSme([`${Cypress.env("ID_PERFIL")}`]).as(
+      "response",
+    );
+  },
+);
+
+When(
+  "realizo envio de busca de administradores SME com id do perfil inexistente",
+  () => {
+    cy.postFuncionariosAdminsSme([
+      `${Cypress.env("PERFIL_ID_INEXISTENTE")}`,
+    ]).as("response");
+  },
+);
+
+When(
+  "realizo envio de busca de administradores SME com id do perfil vazio",
+  () => {
+    cy.postFuncionariosAdminsSme([""]).as("response");
+  },
+);
+
+And("o retorno deve conter lista de administradores SME", listaCheck);
+
+// POST /api/funcionarios/supervisores/{codigo_dre}
+When(
+  "realizo envio de busca de supervisores com código DRE e código do supervisor válidos",
+  () => {
+    cy.postFuncionariosSupervisores(Cypress.env("DRE_CODIGO"), [
+      `${Cypress.env("SUPERVISOR_CODIGO")}`,
+    ]).as("response");
+  },
+);
+
+When(
+  "realizo envio de busca de supervisores com código DRE e código do supervisor inexistentes",
+  () => {
+    cy.postFuncionariosSupervisores(Cypress.env("DRE_CODIGO_INEXISTENTE"), [
+      `${Cypress.env("SUPERVISOR_CODIGO_INEXISTENTE")}`,
+    ]).as("response");
+  },
+);
+
+And("o retorno deve conter lista de supervisores", listaCheck);
+
+// POST /api/funcionarios/turmas
+When("realizo envio de busca de turmas dos funcionários com UE válida", () => {
+  cy.postFuncionariosTurmas([`${Cypress.env("UE_CODIGO_FUNCIONARIOS")}`]).as(
+    "response",
+  );
+});
+
+When(
+  "realizo envio de busca de turmas dos funcionários com UE inexistente",
+  () => {
+    cy.postFuncionariosTurmas([`${Cypress.env("UE_CODIGO_INEXISTENTE")}`]).as(
+      "response",
+    );
+  },
+);
+
+When("realizo envio de busca de turmas dos funcionários com UE vazia", () => {
+  cy.postFuncionariosTurmas([""]).as("response");
+});
+
+And("o retorno deve conter dados de turmas dos funcionários", dadosCheck);

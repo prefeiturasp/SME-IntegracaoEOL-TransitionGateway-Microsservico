@@ -199,3 +199,88 @@ Funcionalidade: API - Funcionários
     Dado que possuo acesso à API de funcionários
     Quando realizo consulta de planejamento de disciplinas da turma do funcionário com login, id do perfil e turma inexistentes
     Então retorna o status 204
+
+  Cenário: Validar busca de funcionários por lista de login com RF válido
+    Dado que possuo acesso à API de funcionários
+    Quando realizo envio de busca de funcionários por lista de login com RF válido
+    Então retorna o status 200
+    E o retorno deve conter lista de funcionários por login
+
+  Cenário: Validar retorno vazio de busca de funcionários por lista de login com RF inexistente
+    Dado que possuo acesso à API de funcionários
+    Quando realizo envio de busca de funcionários por lista de login com RF inexistente
+    Então retorna o status 200
+    E o retorno deve ser uma lista vazia
+
+  Cenário: Validar erro ao buscar funcionários por lista de login sem informar o RF
+    Dado que possuo acesso à API de funcionários
+    Quando realizo envio de busca de funcionários por lista de login sem informar o RF
+    Então retorna o status 400
+    E a mensagem de retorno deve ser "É necessario informar uma lista de Logins"
+
+  Cenário: Validar erro ao buscar funcionários por lista de login com RF vazio
+    Dado que possuo acesso à API de funcionários
+    Quando realizo envio de busca de funcionários por lista de login com RF vazio
+    Então retorna o status 400
+    E o retorno deve informar que o campo não pode estar em branco
+
+  Cenário: Validar turmas elegíveis com RF, código da turma e componente curricular válidos
+    Dado que possuo acesso à API de funcionários
+    Quando realizo envio de busca de turmas elegíveis com RF, código da turma e componente curricular válidos
+    Então retorna o status 200
+    E o retorno deve conter dados de turmas elegíveis
+
+  Cenário: Validar retorno vazio de turmas elegíveis com RF, código da turma e componente curricular inexistentes
+    Dado que possuo acesso à API de funcionários
+    Quando realizo envio de busca de turmas elegíveis com RF, código da turma e componente curricular inexistentes
+    Então retorna o status 204
+
+  Cenário: Validar administradores SME com id do perfil válido
+    Dado que possuo acesso à API de funcionários
+    Quando realizo envio de busca de administradores SME com id do perfil válido
+    Então retorna o status 200
+    E o retorno deve conter lista de administradores SME
+
+  @ignore
+  Cenário: Validar retorno vazio de administradores SME com id do perfil inexistente
+    Dado que possuo acesso à API de funcionários
+    Quando realizo envio de busca de administradores SME com id do perfil inexistente
+    Então retorna o status 200
+    E o retorno deve ser uma lista vazia
+
+  Cenário: Validar erro ao buscar administradores SME com id do perfil vazio
+    Dado que possuo acesso à API de funcionários
+    Quando realizo envio de busca de administradores SME com id do perfil vazio
+    Então retorna o status 400
+    E o retorno deve informar que o campo não pode estar em branco
+
+  @ignore
+  Cenário: Validar supervisores com código DRE e código do supervisor válidos
+    Dado que possuo acesso à API de funcionários
+    Quando realizo envio de busca de supervisores com código DRE e código do supervisor válidos
+    Então retorna o status 200
+    E o retorno deve conter lista de supervisores
+
+  Cenário: Validar erro ao buscar supervisores com código DRE e código do supervisor inexistentes
+    Dado que possuo acesso à API de funcionários
+    Quando realizo envio de busca de supervisores com código DRE e código do supervisor inexistentes
+    Então retorna o status 404
+    E a mensagem de retorno deve ser "Não foram encontrados supervisores."
+
+  Cenário: Validar turmas dos funcionários com UE válida
+    Dado que possuo acesso à API de funcionários
+    Quando realizo envio de busca de turmas dos funcionários com UE válida
+    Então retorna o status 200
+    E o retorno deve conter dados de turmas dos funcionários
+
+  Cenário: Validar abrangência vazia de turmas dos funcionários com UE inexistente
+    Dado que possuo acesso à API de funcionários
+    Quando realizo envio de busca de turmas dos funcionários com UE inexistente
+    Então retorna o status 200
+    E o retorno deve conter abrangência nula e lista de dres vazia
+
+  Cenário: Validar erro ao buscar turmas dos funcionários com UE vazia
+    Dado que possuo acesso à API de funcionários
+    Quando realizo envio de busca de turmas dos funcionários com UE vazia
+    Então retorna o status 400
+    E o retorno deve informar que o campo não pode estar em branco
