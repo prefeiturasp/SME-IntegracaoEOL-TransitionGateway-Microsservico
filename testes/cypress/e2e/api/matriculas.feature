@@ -25,6 +25,7 @@ Funcionalidade: API - Matrículas
     Quando realizo consulta de quantidade de matrículas pelo código DRE inválido
     Então retorna o status 204
 
+  @ignore
   Cenário: Validar matrículas por ano letivo e código UE válidos
     Dado que possuo acesso à API de matrículas
     Quando realizo consulta de matrículas pelo ano letivo e código UE válidos

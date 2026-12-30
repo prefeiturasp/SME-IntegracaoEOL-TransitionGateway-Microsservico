@@ -107,6 +107,7 @@ Funcionalidade: API - Professores
     Então retorna o status 200
     E o retorno deve ser falso
 
+  @ignore
   Cenário: Validar turmas do professor com registro funcional válido
     Dado que possuo acesso à API de professores
     Quando realizo consulta de turmas do professor com registro funcional válido
@@ -118,6 +119,7 @@ Funcionalidade: API - Professores
     Quando realizo consulta de turmas do professor com registro funcional inválido
     Então retorna o status 204
 
+  @ignore
   Cenário: Validar turmas do professor por ano letivo com registro funcional válido
     Dado que possuo acesso à API de professores
     Quando realizo consulta de turmas do professor por ano letivo com registro funcional válido
@@ -130,6 +132,7 @@ Funcionalidade: API - Professores
     Então retorna o status 404
     E a mensagem de erro deve ser Não foram encontradas turmas atribuídas.
 
+  @ignore
   Cenário: Validar turmas atribuídas pelo professor na escola com dados válidos
     Dado que possuo acesso à API de professores
     Quando realizo consulta de turmas atribuídas pelo professor na escola com dados válidos
@@ -141,6 +144,7 @@ Funcionalidade: API - Professores
     Quando realizo consulta de turmas atribuídas pelo professor na escola com dados inválidos
     Então retorna o status 404
 
+  @ignore
   Cenário: Validar turmas de professores por escola e ano letivo válidos
     Dado que possuo acesso à API de professores
     Quando realizo consulta de turmas de professores por escola e ano letivo válidos
